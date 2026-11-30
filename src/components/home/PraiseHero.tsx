@@ -8,6 +8,7 @@ import { useMusicStore } from '@/store/useMusicStore';
 import type { PraiseVideo } from '@/types/praise';
 import PraiseStrip from './PraiseStrip';
 import PraiseThumb from './PraiseThumb';
+import YouTubeEmbed from '@/components/praise/YouTubeEmbed';
 import { formatPraiseDate as formatDate } from '@/lib/praise/formatDate';
 
 // 홈 첫 화면: 유튜브 찬양 재생목록들 중 가장 최근 곡을 크게. 소리 나는 자동 재생은 하지 않고,
@@ -46,14 +47,7 @@ export default function PraiseHero({ videos, variant = 'home' }: Props) {
         {/* 영상 */}
         <div className="relative w-full aspect-video rounded-ibig overflow-hidden bg-[#121110] border border-[#E0DBD0] shadow-[0_12px_40px_rgba(18,17,16,0.10)]">
           {playing ? (
-            <iframe
-              key={current.videoId}
-              src={`https://www.youtube-nocookie.com/embed/${current.videoId}?autoplay=1&rel=0&playsinline=1`}
-              title={current.title}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              className="absolute inset-0 w-full h-full"
-            />
+            <YouTubeEmbed key={current.videoId} videoId={current.videoId} title={current.title} className="absolute inset-0 w-full h-full" />
           ) : (
             <button
               type="button"

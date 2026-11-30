@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Play } from 'lucide-react';
 import { useMusicStore } from '@/store/useMusicStore';
 import PraiseThumb from '@/components/home/PraiseThumb';
+import YouTubeEmbed from '@/components/praise/YouTubeEmbed';
 
 // 곡 페이지 영상: 사진을 누르면 그 자리에서 재생(소리 자동 재생 없음), 음악 플레이어는 잠시 멈춤
 export default function SongPlayer({ videoId, title, name }: { videoId: string; title: string; name: string }) {
@@ -13,13 +14,7 @@ export default function SongPlayer({ videoId, title, name }: { videoId: string; 
   return (
     <div className="relative w-full aspect-video rounded-ibig overflow-hidden bg-[#121110] border border-[#E0DBD0] shadow-[0_12px_40px_rgba(18,17,16,0.10)]">
       {playing ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          className="absolute inset-0 w-full h-full"
-        />
+        <YouTubeEmbed videoId={videoId} title={title} className="absolute inset-0 w-full h-full" />
       ) : (
         <button
           type="button"
