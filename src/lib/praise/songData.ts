@@ -38,6 +38,23 @@ export async function get3s3kLyricsIds(): Promise<string[]> {
   return [...songs.values()].filter((s) => s.lyrics?.trim()).map((s) => s.youtube_id as string);
 }
 
+/** 연결된 음원 트랙에 가사가 들어 있는 영상 ID 모음 (관리자 화면 표시용, 곡 페이지와 같은 기준) */
+export async function getTrackLyricsIds(links: Record<string, PraiseLink>): Promise<string[]> {
+  if (!adminDb) return [];
+  const albumIds = [...new Set(Object.values(links).map((l) => l.albumId).filter((id): id is string => Boolean(id)))];
+  const albums = new Map<string, MusicAlbum>();
+  await Promise.all(albumIds.map(async (id) => {
+    const snap = await adminDb!.collection('music').doc(id).get();
+    if (snap.exists) albums.set(id, snap.data() as MusicAlbum);
+  }));
+  return Object.entries(links)
+    .filter(([, l]) => {
+      const track = l.albumId && l.trackId ? albums.get(l.albumId)?.tracks?.find((t) => t.id === l.trackId) : undefined;
+      return Boolean(track?.versions?.some((v) => v.lyrics?.trim()));
+    })
+    .map(([videoId]) => videoId);
+}
+
 /** praiseLinks 전체 (관리자 화면용, 캐시 없음) */
 export async function readAllPraiseLinks(): Promise<Record<string, PraiseLink>> {
   if (!adminDb) return {};

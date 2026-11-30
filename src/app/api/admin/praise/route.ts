@@ -7,7 +7,7 @@ import {
   readPraiseSettings,
   writePraiseSettings,
 } from '@/lib/youtube/praiseFeed';
-import { get3s3kLyricsIds, readAllPraiseLinks, writePraiseLink } from '@/lib/praise/songData';
+import { get3s3kLyricsIds, getTrackLyricsIds, readAllPraiseLinks, writePraiseLink } from '@/lib/praise/songData';
 
 // 관리자 전용: 찬양 히어로 고정·숨김·지금 새로고침, 곡 페이지 연결(praiseLinks) 저장
 
@@ -23,7 +23,8 @@ export async function GET(req: Request) {
     const auth = await verifyAdmin(req);
     if (isErrorResponse(auth)) return auth;
     const [feed, links, lyricsIds] = await Promise.all([getPraiseFeedWithSettings(), readAllPraiseLinks(), get3s3kLyricsIds()]);
-    return NextResponse.json({ ...feed, links, lyricsIds });
+    const trackLyricsIds = await getTrackLyricsIds(links);
+    return NextResponse.json({ ...feed, links, lyricsIds, trackLyricsIds });
   } catch (error) {
     console.error('찬양 관리 조회 실패:', error);
     return NextResponse.json({ error: '조회에 실패했습니다.' }, { status: 500 });

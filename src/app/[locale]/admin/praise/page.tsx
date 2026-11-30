@@ -17,6 +17,7 @@ type FeedResponse = {
   settings: PraiseHeroSettings;
   links: Record<string, PraiseLink>;
   lyricsIds: string[];
+  trackLyricsIds: string[];
 };
 
 async function call(method: 'GET' | 'POST', body?: object): Promise<FeedResponse | { ok: boolean }> {
@@ -158,11 +159,14 @@ export default function AdminPraisePage() {
                   {isHidden && <span className="text-[12px] font-bold bg-[#ECE7DC] text-[#121110] rounded-full px-2.5 py-0.5">숨김</span>}
                   {(() => {
                     const l = data.links[v.videoId] ?? {};
-                    const lyr = l.lyricsKo || data.lyricsIds.includes(v.videoId);
+                    // 곡 페이지와 같은 순서: 직접 입력 → 3s3k.org → 연결한 음원에 든 가사
+                    const lyr = l.lyricsKo || l.lyricsEn ? '있음(직접)'
+                      : data.lyricsIds.includes(v.videoId) ? '있음(3s3k)'
+                      : data.trackLyricsIds.includes(v.videoId) ? '있음(음원)' : '';
                     const sheet = l.sheetId || sheets.some((s) => s.youtubeId === v.videoId);
                     return (
                       <span className="text-[12px] text-t-soft">
-                        가사 {lyr ? '있음' : '없음'} · 음원 {l.trackId ? '연결' : '없음'} · 악보 {sheet ? '연결' : '없음'}
+                        가사 {lyr || '없음'} · 음원 {l.trackId ? '연결' : '없음'} · 악보 {sheet ? '연결' : '없음'}
                       </span>
                     );
                   })()}
