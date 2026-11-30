@@ -116,7 +116,8 @@
     "toolsSetlistButton": "셋리스트 만들기",
     "meditationHeading": "아이빅 33 묵상",
     "praiseAllSongs": "모든 찬양",
-    "praiseInstrumental": "기도할 때 듣는 연주"
+    "praiseInstrumental": "기도할 때 듣는 연주",
+    "praiseDetail": "가사 · 음원 · 악보 보기"
   },
   "about": {
     "title": "IBIG band 소개",
@@ -405,5 +406,24 @@
     "lyricsSubtitle": "곡을 누르면 가사와 영상이 열려요. 말씀 묵상에서 태어난 새 노래 이야기도 함께 나눠요.",
     "videosTitle": "다른 영상",
     "videosSubtitle": "라이브 워십, 강좌, 뮤직비디오 등 따로 모아 둔 영상이에요."
+  },
+  "song": {
+    "back": "찬양 전체",
+    "worship": "IBIG band 찬양",
+    "instrumental": "기도할 때 듣는 연주",
+    "listenTrack": "음원 듣기",
+    "viewSheet": "악보 보기",
+    "youtube": "유튜브에서 보기",
+    "lyrics": "가사",
+    "lyricsEmpty": "가사를 준비하고 있어요.",
+    "lyricsLang": "가사 언어",
+    "story": "이 노래 이야기",
+    "audio": "음원",
+    "sheet": "악보",
+    "setlistTitle": "예배 셋리스트에 넣기",
+    "setlistBody": "이 찬양으로 예배 순서를 만들고, 가사를 화면에 띄워 보세요.",
+    "more": "다른 찬양",
+    "moreInstrumental": "다른 연주곡",
+    "metaDescription": "IBIG band 찬양 「{name}」 — {detail}. 영상과 가사, 음원, 악보를 한곳에서 만나 보세요."
   }
 }

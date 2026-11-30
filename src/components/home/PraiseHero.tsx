@@ -2,26 +2,17 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { BookOpen, Play, ExternalLink } from 'lucide-react';
+import { BookOpen, Play, ExternalLink, ArrowRight } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import { useMusicStore } from '@/store/useMusicStore';
 import type { PraiseVideo } from '@/types/praise';
 import PraiseStrip from './PraiseStrip';
 import PraiseThumb from './PraiseThumb';
+import { formatPraiseDate as formatDate } from '@/lib/praise/formatDate';
 
 // 홈 첫 화면: 유튜브 찬양 재생목록들 중 가장 최근 곡을 크게. 소리 나는 자동 재생은 하지 않고,
 // 사진을 누르면 그 자리에서 재생하며 전역 음악 플레이어는 잠시 멈춥니다.
 
-// 서버와 브라우저의 날짜 표기가 달라 화면이 어긋나지 않도록 직접 만듭니다(서울 시각 기준).
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function formatDate(iso: string, locale: string) {
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return '';
-  const d = new Date(t + 9 * 60 * 60 * 1000);
-  const y = d.getUTCFullYear();
-  const m = d.getUTCMonth();
-  const day = d.getUTCDate();
-  return locale === 'ko' ? `${y}.${m + 1}.${day}` : `${MONTHS_EN[m]} ${day}, ${y}`;
-}
 
 type Props = {
   videos: PraiseVideo[];
@@ -124,6 +115,9 @@ export default function PraiseHero({ videos, variant = 'home' }: Props) {
               {t('praiseWatchYoutube')} <ExternalLink size={16} aria-hidden="true" />
             </a>
           </div>
+          <Link href={`/praise/${current.videoId}`} className="mt-4 inline-flex items-center gap-1.5 min-h-[44px] text-[15px] font-semibold text-[#B3350F] border-b border-current">
+            {t('praiseDetail')} <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
 

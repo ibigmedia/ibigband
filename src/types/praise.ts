@@ -24,3 +24,22 @@ export type PraiseHeroSettings = {
   hiddenVideoIds: string[];
   updatedAt?: number;
 };
+
+// Firestore praiseLinks/{유튜브 영상 ID} — 자동으로 못 잇는 것만 관리자가 저장 (2026-11-30 승인)
+// 가사는 3s3k.org(같은 영상 ID)에서, 악보는 sheets.youtubeId로 자동 연결. 여기 값이 있으면 이쪽이 먼저.
+export type PraiseLink = {
+  trackId?: string;
+  albumId?: string;
+  sheetId?: string;
+  lyricsKo?: string;
+  lyricsEn?: string;
+  updatedAt?: number;
+};
+
+// 곡 페이지에 보여 줄 연결 자료 (서버에서 모아 화면으로 넘김)
+export type PraiseSongExtras = {
+  lyrics: { lang: 'ko' | 'en'; text: string; source: 'manual' | '3s3k' | 'track' }[];
+  intro?: string;
+  track?: { id: string; albumId: string; title: string; albumTitle: string; coverUrl?: string; duration?: string };
+  sheet?: { id: string; title: string; key?: string; isPremiumOnly?: boolean };
+};

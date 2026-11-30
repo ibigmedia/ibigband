@@ -116,7 +116,8 @@
     "toolsSetlistButton": "Build a setlist",
     "meditationHeading": "IBIG 33 Devotions",
     "praiseAllSongs": "All songs",
-    "praiseInstrumental": "Instrumentals for prayer"
+    "praiseInstrumental": "Instrumentals for prayer",
+    "praiseDetail": "Lyrics, audio & sheet music"
   },
   "about": {
     "title": "About IBIG band",
@@ -405,5 +406,24 @@
     "lyricsSubtitle": "Open a song for its lyrics and video, and read how new songs grew out of Scripture meditation.",
     "videosTitle": "More videos",
     "videosSubtitle": "Live worship, lessons, music videos and more."
+  },
+  "song": {
+    "back": "All songs",
+    "worship": "IBIG band Worship",
+    "instrumental": "Instrumental for prayer",
+    "listenTrack": "Listen",
+    "viewSheet": "Sheet music",
+    "youtube": "Watch on YouTube",
+    "lyrics": "Lyrics",
+    "lyricsEmpty": "Lyrics are coming soon.",
+    "lyricsLang": "Lyrics language",
+    "story": "The story behind this song",
+    "audio": "Audio",
+    "sheet": "Sheet music",
+    "setlistTitle": "Add to a worship setlist",
+    "setlistBody": "Plan a service with this song and project the lyrics.",
+    "more": "More songs",
+    "moreInstrumental": "More instrumentals",
+    "metaDescription": "\"{name}\" by IBIG band — {detail}. Watch, read the lyrics, listen, and get the sheet music."
   }
 }

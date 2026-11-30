@@ -7,19 +7,23 @@ import {
   readPraiseSettings,
   writePraiseSettings,
 } from '@/lib/youtube/praiseFeed';
+import { get3s3kLyricsIds, readAllPraiseLinks, writePraiseLink } from '@/lib/praise/songData';
 
-// 관리자 전용: 찬양 히어로 고정·숨김·지금 새로고침
+// 관리자 전용: 찬양 히어로 고정·숨김·지금 새로고침, 곡 페이지 연결(praiseLinks) 저장
 
 function refreshNow() {
   revalidateTag(PRAISE_FEED_TAG, { expire: 0 });
   revalidatePath('/[locale]', 'page');
+  revalidatePath('/[locale]/praise', 'page');
+  revalidatePath('/[locale]/praise/[videoId]', 'page');
 }
 
 export async function GET(req: Request) {
   try {
     const auth = await verifyAdmin(req);
     if (isErrorResponse(auth)) return auth;
-    return NextResponse.json(await getPraiseFeedWithSettings());
+    const [feed, links, lyricsIds] = await Promise.all([getPraiseFeedWithSettings(), readAllPraiseLinks(), get3s3kLyricsIds()]);
+    return NextResponse.json({ ...feed, links, lyricsIds });
   } catch (error) {
     console.error('찬양 관리 조회 실패:', error);
     return NextResponse.json({ error: '조회에 실패했습니다.' }, { status: 500 });
@@ -33,7 +37,7 @@ export async function POST(req: Request) {
     const auth = await verifyAdmin(req);
     if (isErrorResponse(auth)) return auth;
 
-    const body = (await req.json()) as { action?: string; videoId?: string };
+    const body = (await req.json()) as { action?: string; videoId?: string; link?: Record<string, unknown> };
     const { action, videoId } = body;
 
     if (action === 'refresh') {
@@ -43,6 +47,12 @@ export async function POST(req: Request) {
 
     if (!videoId || !VIDEO_ID.test(videoId)) {
       return NextResponse.json({ error: '영상 ID가 올바르지 않습니다.' }, { status: 400 });
+    }
+
+    if (action === 'link') {
+      const link = await writePraiseLink(videoId, body.link ?? {});
+      refreshNow();
+      return NextResponse.json({ ok: true, link });
     }
 
     const settings = await readPraiseSettings();

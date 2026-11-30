@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { routing } from '@/i18n/routing';
+import { getPraiseVideos } from '@/lib/youtube/praiseFeed';
 
 const SITE_URL = 'https://www.ibigband.com';
 
@@ -19,13 +19,21 @@ const STATIC_PATHS = [
   '/premium',
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return STATIC_PATHS.map((path) => {
+// 15분마다 새로 만듦: 유튜브 찬양 재생목록의 곡 페이지(/praise/[영상 ID])도 넣음
+export const revalidate = 900;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const songs = await getPraiseVideos().catch(() => []);
+  const entries: { path: string; lastModified: Date }[] = [
+    ...STATIC_PATHS.map((path) => ({ path, lastModified: new Date() })),
+    ...songs.map((v) => ({ path: `/praise/${v.videoId}`, lastModified: new Date(v.publishedAt || Date.now()) })),
+  ];
+  return entries.map(({ path, lastModified }) => {
     const koUrl = `${SITE_URL}${path || '/'}`;
     const enUrl = `${SITE_URL}/en${path}`;
     return {
       url: koUrl,
-      lastModified: new Date(),
+      lastModified,
       alternates: {
         languages: {
           ko: koUrl,

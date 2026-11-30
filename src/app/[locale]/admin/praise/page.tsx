@@ -1,15 +1,23 @@
 "use client";
 
 import { useCallback, useEffect, useState } from 'react';
-import { Pin, PinOff, EyeOff, Eye, RefreshCw, ExternalLink } from 'lucide-react';
+import { Pin, PinOff, EyeOff, Eye, RefreshCw, ExternalLink, Link2 } from 'lucide-react';
+import PraiseLinkEditor, { type SheetOption, type TrackOption } from '@/components/praise/PraiseLinkEditor';
 import { auth } from '@/lib/firebase/config';
 import { useAuth } from '@/lib/firebase/auth';
-import type { PraiseHeroSettings, PraiseVideo } from '@/types/praise';
+import type { PraiseHeroSettings, PraiseLink, PraiseVideo } from '@/types/praise';
 
 // 찬양 히어로 관리: 연결된 유튜브 찬양 재생목록들에서 읽은 곡을 보고, 히어로에 고정·숨기기·지금 새로고침.
 // 새 곡은 여기서 등록하지 않습니다. 유튜브 재생목록에 넣으면 15분 안에 저절로 나타납니다.
+// '찬양 연결'에서는 곡 페이지(/praise/[영상 ID])에 붙일 음원·악보·가사를 고릅니다(Firestore praiseLinks).
 
-type FeedResponse = { playlists: { id: string; instrumental: boolean }[]; videos: PraiseVideo[]; settings: PraiseHeroSettings };
+type FeedResponse = {
+  playlists: { id: string; instrumental: boolean }[];
+  videos: PraiseVideo[];
+  settings: PraiseHeroSettings;
+  links: Record<string, PraiseLink>;
+  lyricsIds: string[];
+};
 
 async function call(method: 'GET' | 'POST', body?: object): Promise<FeedResponse | { ok: boolean }> {
   const idToken = await auth.currentUser?.getIdToken();
@@ -29,6 +37,9 @@ export default function AdminPraisePage() {
   const [data, setData] = useState<FeedResponse | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [tracks, setTracks] = useState<TrackOption[]>([]);
+  const [sheets, setSheets] = useState<SheetOption[]>([]);
 
   const load = useCallback(async () => {
     try {
@@ -41,6 +52,37 @@ export default function AdminPraisePage() {
   useEffect(() => {
     if (user) load();
   }, [user, load]);
+
+  // 연결할 음원·악보 목록 (기존 공개 API 그대로 사용)
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      try {
+        const idToken = await auth.currentUser?.getIdToken();
+        const [tr, sh] = await Promise.all([
+          fetch('/api/tracks').then((r) => r.json()),
+          fetch('/api/sheets/list?limit=500', { headers: idToken ? { Authorization: `Bearer ${idToken}` } : {} }).then((r) => r.json()),
+        ]);
+        const trackList = (Array.isArray(tr) ? tr : tr.tracks ?? []) as { id: string; albumId: string; title: string; albumTitle?: string }[];
+        setTracks(trackList.map((t) => ({ id: t.id, albumId: t.albumId, label: `${t.title.normalize('NFC')}${t.albumTitle ? ` — ${t.albumTitle.normalize('NFC')}` : ''}` })));
+        const sheetList = (sh.sheets ?? []) as { id: string; title: string; key?: string; youtubeId?: string }[];
+        setSheets(sheetList.map((s) => ({ id: s.id, youtubeId: s.youtubeId, label: `${s.title.normalize('NFC')}${s.key ? ` (${s.key})` : ''}` })));
+      } catch (e) {
+        console.error('음원·악보 목록 읽기 실패:', e);
+      }
+    })();
+  }, [user]);
+
+  const saveLink = async (videoId: string, link: PraiseLink) => {
+    setMessage(null);
+    try {
+      await call('POST', { action: 'link', videoId, link });
+      await load();
+      setMessage('연결을 저장했어요. 곡 페이지에 바로 반영돼요.');
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : '저장하지 못했습니다.');
+    }
+  };
 
   const act = async (action: string, videoId?: string) => {
     setBusy(action + (videoId ?? ''));
@@ -104,7 +146,8 @@ export default function AdminPraisePage() {
           const isPinned = settings?.pinnedVideoId === v.videoId;
           const isHero = v.videoId === heroId;
           return (
-            <li key={v.videoId} className={`flex flex-col sm:flex-row gap-4 rounded-ibig border p-3 sm:p-4 ${isHero ? 'bg-[#FFFDF9] border-[#E8481C]' : 'bg-[#FFFDF9] border-[#E0DBD0]'} ${isHidden ? 'opacity-60' : ''}`}>
+            <li key={v.videoId} className={`rounded-ibig border p-3 sm:p-4 ${isHero ? 'bg-[#FFFDF9] border-[#E8481C]' : 'bg-[#FFFDF9] border-[#E0DBD0]'}`}>
+              <div className={`flex flex-col sm:flex-row gap-4 ${isHidden ? 'opacity-60' : ''}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`https://i.ytimg.com/vi/${v.videoId}/mqdefault.jpg`} alt="" width={320} height={180} className="w-full sm:w-44 aspect-video object-cover rounded-lg bg-[#ECE7DC] shrink-0" />
               <div className="flex-1 min-w-0">
@@ -113,6 +156,16 @@ export default function AdminPraisePage() {
                   {isPinned && <span className="text-[12px] font-bold bg-[#ECE7DC] text-[#121110] rounded-full px-2.5 py-0.5">고정됨</span>}
                   {v.instrumental && <span className="text-[12px] font-bold bg-[#ECE7DC] text-[#121110] rounded-full px-2.5 py-0.5">연주곡</span>}
                   {isHidden && <span className="text-[12px] font-bold bg-[#ECE7DC] text-[#121110] rounded-full px-2.5 py-0.5">숨김</span>}
+                  {(() => {
+                    const l = data.links[v.videoId] ?? {};
+                    const lyr = l.lyricsKo || data.lyricsIds.includes(v.videoId);
+                    const sheet = l.sheetId || sheets.some((s) => s.youtubeId === v.videoId);
+                    return (
+                      <span className="text-[12px] text-t-soft">
+                        가사 {lyr ? '있음' : '없음'} · 음원 {l.trackId ? '연결' : '없음'} · 악보 {sheet ? '연결' : '없음'}
+                      </span>
+                    );
+                  })()}
                   <span className="text-[13px] text-t-soft">{v.publishedAt.slice(0, 10)}</span>
                 </div>
                 <p className="font-bold text-[#121110] text-[17px] leading-snug">{v.name}</p>
@@ -135,6 +188,26 @@ export default function AdminPraisePage() {
                   유튜브 <ExternalLink size={14} aria-hidden="true" />
                 </a>
               </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpenId(openId === v.videoId ? null : v.videoId)}
+                aria-expanded={openId === v.videoId}
+                className="mt-3 min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-[#B3350F]"
+              >
+                <Link2 size={15} aria-hidden="true" /> 찬양 연결 {openId === v.videoId ? '닫기' : '(가사·음원·악보)'}
+              </button>
+              {openId === v.videoId && (
+                <PraiseLinkEditor
+                  key={`${v.videoId}-${data.links[v.videoId]?.updatedAt ?? 0}`}
+                  videoId={v.videoId}
+                  link={data.links[v.videoId] ?? {}}
+                  has3s3kLyrics={data.lyricsIds.includes(v.videoId)}
+                  tracks={tracks}
+                  sheets={sheets}
+                  onSave={saveLink}
+                />
+              )}
             </li>
           );
         })}
