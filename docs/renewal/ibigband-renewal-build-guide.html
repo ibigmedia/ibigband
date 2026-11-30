@@ -39,22 +39,33 @@ footer{padding:30px;text-align:center;color:var(--muted);font-size:13px}
   <div class="eyebrow">IBIG band · 구축 지시서 · 2026-12 ~ 2027-01</div>
   <h1>네 단계로 짓고,<br>단계마다 배포합니다.</h1>
   <p>리뉴얼 기획안을 실제 작업 순서로 옮긴 문서입니다. 기준은 ibigband 기능 개발 규칙(ibigband-feature-dev)과 프로젝트 지침(CLAUDE.md)입니다.</p>
-  <p class="meta">v1 · 2026-11-30 · 승인 전 · 함께 볼 것: <a href="ibigband-renewal-plan.html">리뉴얼 기획안</a></p>
+  <p class="meta">v2 · 2026-11-30 · 1–4단계 배포 완료 · 함께 볼 것: <a href="ibigband-renewal-plan.html">리뉴얼 기획안</a></p>
 </div></header>
 
-<nav><a href="#summary">요약</a><a href="#rules">작업 원칙</a><a href="#s1">1단계 히어로</a><a href="#s2">2단계 메뉴·홈</a><a href="#s3">3단계 곡 페이지</a><a href="#s4">4단계 정리</a><a href="#check">배포 확인</a><a href="#risk">위험</a><a href="#decide">정할 것</a><a href="#appendix">근거</a><button onclick="window.print()">인쇄 / PDF</button></nav>
+<nav><a href="#summary">요약</a><a href="#changes">달라진 것</a><a href="#rules">작업 원칙</a><a href="#s1">1단계 히어로</a><a href="#s2">2단계 메뉴·홈</a><a href="#s3">3단계 곡 페이지</a><a href="#s4">4단계 정리</a><a href="#check">배포 확인</a><a href="#risk">위험</a><a href="#decide">정할 것</a><a href="#appendix">근거</a><button onclick="window.print()">인쇄 / PDF</button></nav>
 <main>
 
 <section id="summary"><div class="eyebrow">00 / Summary</div><h2>히어로부터 만들고, 한 단계가 끝날 때마다 운영 사이트에 올립니다</h2>
   <p class="lead">한 번에 다 바꾸지 않습니다. 단계마다 브랜치 하나, 확인 하나, 배포 하나. 앞 단계가 운영에서 문제없이 돌아야 다음 단계로 넘어갑니다.</p>
   <div class="flow"><div>0. 준비<br><small>재생목록·환경값</small></div><span>→</span><div>1. 새 찬양 히어로</div><span>→</span><div>2. 메뉴·홈 정리</div><span>→</span><div>3. 곡 페이지</div><span>→</span><div>4. 서버 그리기·정리</div></div>
   <div class="table"><table><thead><tr><th>단계</th><th>기간 (가설)</th><th>끝 기준</th><th>상태</th></tr></thead><tbody>
-    <tr><td><b>0. 준비</b></td><td>12/1</td><td>재생목록 ID가 Vercel 환경값에 들어감</td><td><span class="pill gray">승인 전</span></td></tr>
-    <tr><td><b>1. 새 찬양 히어로</b></td><td>12/1–12/5</td><td>운영 홈 맨 위에 「기다림」, 재생목록 변경이 15분 안에 반영</td><td><span class="pill gray">승인 전</span></td></tr>
-    <tr><td><b>2. 메뉴·홈 정리</b></td><td>12/8–12/12</td><td>메뉴 6개, 기존 주소 모두 열림, 375px에서 넘침 없음</td><td><span class="pill gray">승인 전</span></td></tr>
-    <tr><td><b>3. 곡 페이지</b></td><td>12/15–12/19</td><td><code>/praise/_SLJxoq8rr0</code>에 영상·가사·음원·악보</td><td><span class="pill gray">승인 전</span></td></tr>
-    <tr><td><b>4. 정리</b></td><td>1월</td><td>홈·음악을 처음 열 때 빈 칸 없음, 루트 스크립트 정리</td><td><span class="pill gray">승인 전</span></td></tr>
+    <tr><td><b>0. 준비</b></td><td>12/1</td><td>재생목록 ID가 Vercel 환경값에 들어감</td><td><span class="pill">됨</span> 재생목록 3개(노래 2 · 연주 1)</td></tr>
+    <tr><td><b>1. 새 찬양 히어로</b></td><td>12/1–12/5</td><td>운영 홈 맨 위에 「기다림」, 재생목록 변경이 15분 안에 반영</td><td><span class="pill">됨</span> 커밋 0219470</td></tr>
+    <tr><td><b>2. 메뉴·홈 정리</b></td><td>12/8–12/12</td><td>메뉴 6개, 기존 주소 모두 열림, 375px에서 넘침 없음</td><td><span class="pill">됨</span> 커밋 d19bbce (새 로고 A안 포함)</td></tr>
+    <tr><td><b>3. 곡 페이지</b></td><td>12/15–12/19</td><td><code>/praise/_SLJxoq8rr0</code>에 영상·가사·음원·악보</td><td><span class="pill">됨</span> 커밋 869c100</td></tr>
+    <tr><td><b>4. 정리</b></td><td>1월</td><td>홈·음악을 처음 열 때 빈 칸 없음, 루트 스크립트 정리</td><td><span class="pill">됨</span> 음악·저널 서버 그리기, 스크립트 보관함</td></tr>
   </tbody></table></div>
+</section>
+
+<section id="changes"><div class="eyebrow">00-1 / Changes</div><h2>실제로 지으면서 계획과 달라진 것</h2>
+  <div class="table"><table><thead><tr><th>계획</th><th>실제</th><th>이유</th></tr></thead><tbody>
+    <tr><td>찬양 재생목록 1개, 환경값 <code>YOUTUBE_PRAISE_PLAYLIST_ID</code> 하나</td><td>노래 재생목록 2개(쉼표로) + 연주곡 재생목록 1개(<code>YOUTUBE_PRAISE_INSTRUMENTAL_PLAYLIST_ID</code>)</td><td>주제별 재생목록을 그대로 쓰고, 연주곡은 '지난 찬양' 줄에서 빼기로 결정</td></tr>
+    <tr><td>Firestore 규칙에 <code>settings</code> 추가</td><td>규칙 변경 없음. <code>settings/praiseHero</code>·<code>praiseLinks</code>는 서버(관리자 SDK)에서만 읽고 씀</td><td>규칙을 넓히지 않아 더 안전</td></tr>
+    <tr><td>가사는 관리자가 붙여 넣기</td><td>3s3k.org 공개 찬양 목록에서 같은 영상 ID로 자동(38곡 중 13곡), 음원 트랙 가사도 사용</td><td>이미 있는 자료를 다시 입력하지 않게</td></tr>
+    <tr><td>2단계에 로고 변경 없음</td><td>새 로고 A안 '노래하는 I'(마크·글자·탭/앱 아이콘), 손글씨 글꼴 제거</td><td>이름을 IBIG band로 통일하면서 대표님 요청</td></tr>
+    <tr><td>4단계: 음악·영상·블로그 서버 그리기</td><td>음악·묵상 저널만(영상 페이지는 2단계에서 찬양으로 합쳐 없어짐)</td><td>—</td></tr>
+  </tbody></table></div>
+  <p class="note">곡 연결 첫 입력(「기다림」 가사, 확실한 음원 7곡)은 대표님 요청으로 Claude가 넣었습니다. 이름만 같고 녹음이 다를 수 있는 곡은 관리자 '찬양 연결'에서 확인 후 연결합니다.</p>
 </section>
 
 <section id="rules"><div class="eyebrow">01 / Rules</div><h2>모든 단계에서 지키는 원칙 8가지</h2>
