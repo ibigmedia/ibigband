@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Plus, Edit2, Trash2, Video, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
 import { collection, getDocs, addDoc, deleteDoc, doc, updateDoc, serverTimestamp } from 'firebase/firestore';
-import { db, storage } from '@/lib/firebase/config';
+import { db, storage, auth } from '@/lib/firebase/config';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Video as VideoType, RelatedLink } from '@/types/video';
 
@@ -79,9 +79,10 @@ export default function AdminVideoPage() {
     if (!youtubeUrl) return;
     setIsFetchingMeta(true);
     try {
+      const idToken = await auth.currentUser?.getIdToken();
       const res = await fetch('/api/video-meta', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
         body: JSON.stringify({ url: youtubeUrl })
       });
       const data = await res.json();

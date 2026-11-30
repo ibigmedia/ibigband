@@ -1,0 +1,170 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ibigband.com 리뉴얼 구축 지시서</title><style>
+/* IBIG 기획안 스타일 v1 (2026-11-27, 위코리안 마스터플랜 v2에서 정함). 이 블록은 그대로 두고 아래 본문만 바꿉니다. */
+:root{--ink:#182a39;--muted:#5d6e79;--line:#dce3e6;--paper:#fff;--bg:#f4f6f5;--accent:#286b69;--warn:#a2461a;--hero:#172e37}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.8;word-break:keep-all}
+a{color:var(--accent)}
+header{background:var(--hero);color:#fff;padding:80px max(6vw,24px) 70px}header .wrap{max-width:1100px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:var(--accent)}header .eyebrow{color:#a8d3cc}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.12;letter-spacing:-.05em;margin:25px 0}
+header p{font-size:clamp(17px,2.5vw,24px);color:#d3e2e2;max-width:800px}header .meta{font-size:15px}header .meta a{color:#a8d3cc}
+nav{position:sticky;top:0;z-index:3;background:#fffffff5;border-bottom:1px solid var(--line);padding:12px 5%;display:flex;gap:24px;overflow:auto;white-space:nowrap;align-items:center}
+nav a{text-decoration:none;font-size:13px;font-weight:700;color:var(--ink)}
+nav button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+main{max-width:1120px;margin:auto;padding:20px 24px 70px}
+section{padding:46px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+h2{font-size:clamp(25px,3vw,37px);letter-spacing:-.04em;line-height:1.3;margin:8px 0 24px}h3{font-size:19px;letter-spacing:-.02em;margin:24px 0 10px}
+p{margin:10px 0 16px}.lead{font-size:21px;line-height:1.7}.muted,small{color:var(--muted)}.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:23px}.card h3{margin:7px 0}
+.num{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.quote{border-left:4px solid var(--accent);padding:18px 24px;background:#e8f1ef;font-size:22px;font-weight:700;margin:24px 0}
+.table{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf2f1;font-weight:700}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:11px;border-radius:20px;padding:3px 10px;background:#e4efeb;color:#1f5654;font-weight:700;white-space:nowrap}.pill.wait{background:#fbeee6;color:var(--warn)}.pill.gray{background:#eef0f1;color:#4b5760}
+.flow{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:20px 0}.flow div{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:9px;text-align:center;font-weight:700}.flow span{align-self:center;color:var(--accent)}
+.track{height:12px;display:flex;border-radius:10px;overflow:hidden;margin:20px 0}.track b{background:var(--accent)}.track i{background:#b9c9c5}
+.bar{background:#e4ebe9;height:10px;border-radius:8px;overflow:hidden}.bar b{display:block;background:var(--accent);height:100%}
+.heroquote{background:var(--hero);color:#fff;padding:35px;border-radius:14px;font-size:25px;line-height:1.6}
+.fix{background:#fffaf3;border:1px solid #efd9c4;border-radius:12px;padding:20px 24px;margin:18px 0}.fix b{color:var(--warn)}
+.check label{display:block;padding:10px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{accent-color:var(--accent);margin-right:9px}
+input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #cbd5d5;border-radius:6px;font:inherit;margin-top:5px;background:#fff}
+pre{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--line);padding:24px;border-radius:12px}.copy{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:8px;cursor:pointer}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:600px){.split{grid-template-columns:1fr}header{padding:55px 24px}section{padding:32px 0}.flow span{display:none}.flow div{min-width:45%}th,td{padding:10px;min-width:100px}}
+@media print{body{background:#fff;font-size:10pt}nav,.copy{display:none}header{padding:30px;color:var(--ink);background:#fff;border-bottom:2px solid var(--accent)}header p,header .eyebrow,header .meta a{color:var(--ink)}main{padding:0}section{padding:20px 0}.card,.table,.heroquote,.fix{break-inside:avoid}.heroquote{background:#e8f1ef;color:var(--ink)}h2,h3{break-after:avoid}a{color:inherit;text-decoration:none}}
+</style></head><body>
+
+<header><div class="wrap">
+  <div class="eyebrow">IBIG band · 구축 지시서 · 2026-12 ~ 2027-01</div>
+  <h1>네 단계로 짓고,<br>단계마다 배포합니다.</h1>
+  <p>리뉴얼 기획안을 실제 작업 순서로 옮긴 문서입니다. 기준은 ibigband 기능 개발 규칙(ibigband-feature-dev)과 프로젝트 지침(CLAUDE.md)입니다.</p>
+  <p class="meta">v1 · 2026-11-30 · 승인 전 · 함께 볼 것: <a href="ibigband-renewal-plan.html">리뉴얼 기획안</a></p>
+</div></header>
+
+<nav><a href="#summary">요약</a><a href="#rules">작업 원칙</a><a href="#s1">1단계 히어로</a><a href="#s2">2단계 메뉴·홈</a><a href="#s3">3단계 곡 페이지</a><a href="#s4">4단계 정리</a><a href="#check">배포 확인</a><a href="#risk">위험</a><a href="#decide">정할 것</a><a href="#appendix">근거</a><button onclick="window.print()">인쇄 / PDF</button></nav>
+<main>
+
+<section id="summary"><div class="eyebrow">00 / Summary</div><h2>히어로부터 만들고, 한 단계가 끝날 때마다 운영 사이트에 올립니다</h2>
+  <p class="lead">한 번에 다 바꾸지 않습니다. 단계마다 브랜치 하나, 확인 하나, 배포 하나. 앞 단계가 운영에서 문제없이 돌아야 다음 단계로 넘어갑니다.</p>
+  <div class="flow"><div>0. 준비<br><small>재생목록·환경값</small></div><span>→</span><div>1. 새 찬양 히어로</div><span>→</span><div>2. 메뉴·홈 정리</div><span>→</span><div>3. 곡 페이지</div><span>→</span><div>4. 서버 그리기·정리</div></div>
+  <div class="table"><table><thead><tr><th>단계</th><th>기간 (가설)</th><th>끝 기준</th><th>상태</th></tr></thead><tbody>
+    <tr><td><b>0. 준비</b></td><td>12/1</td><td>재생목록 ID가 Vercel 환경값에 들어감</td><td><span class="pill gray">승인 전</span></td></tr>
+    <tr><td><b>1. 새 찬양 히어로</b></td><td>12/1–12/5</td><td>운영 홈 맨 위에 「기다림」, 재생목록 변경이 15분 안에 반영</td><td><span class="pill gray">승인 전</span></td></tr>
+    <tr><td><b>2. 메뉴·홈 정리</b></td><td>12/8–12/12</td><td>메뉴 6개, 기존 주소 모두 열림, 375px에서 넘침 없음</td><td><span class="pill gray">승인 전</span></td></tr>
+    <tr><td><b>3. 곡 페이지</b></td><td>12/15–12/19</td><td><code>/praise/_SLJxoq8rr0</code>에 영상·가사·음원·악보</td><td><span class="pill gray">승인 전</span></td></tr>
+    <tr><td><b>4. 정리</b></td><td>1월</td><td>홈·음악을 처음 열 때 빈 칸 없음, 루트 스크립트 정리</td><td><span class="pill gray">승인 전</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="rules"><div class="eyebrow">01 / Rules</div><h2>모든 단계에서 지키는 원칙 8가지</h2>
+  <div class="table"><table><thead><tr><th>#</th><th>원칙</th><th>근거</th></tr></thead><tbody>
+    <tr><td>1</td><td>데이터를 읽는 <code>page.tsx</code>는 서버 컴포넌트, 누르고 재생하는 부분만 <code>'use client'</code> 컴포넌트로 나눔</td><td>개발 규칙 2장</td></tr>
+    <tr><td>2</td><td>새 API는 <code>corsHeaders</code>·<code>handlePreflight</code>를 꼭 붙임. 기존 API 주소·응답 모양은 바꾸지 않음</td><td>개발 규칙 6장, giljabi.com·ibigmission.org</td></tr>
+    <tr><td>3</td><td>오디오 상태는 <code>useMusicStore</code>에만. <code>GlobalMusicPlayer</code>는 건드리지 않음</td><td>개발 규칙 4장</td></tr>
+    <tr><td>4</td><td><code>&lt;img&gt;</code>·<code>&lt;audio&gt;</code>에 <code>crossOrigin</code> 쓰지 않음</td><td>개발 규칙 1장</td></tr>
+    <tr><td>5</td><td>디자인은 CLAUDE.md 기준: #F5F2EC · #FFFDF9 · #121110 · #E8481C · #B3350F, 라이트 모드만, 파랑·보라 금지, 대비 4.5:1, 12px 이상</td><td>프로젝트 지침 (개발 규칙 7장의 크림·금색은 개편 전 내용이라 따르지 않음)</td></tr>
+    <tr><td>6</td><td>새 Firestore 문서·컬렉션은 만들기 전에 대표님께 보여 드리고 <code>firestore.rules</code>도 함께 고침</td><td>프로젝트 지침</td></tr>
+    <tr><td>7</td><td>한·영 문구는 <code>messages/ko.json</code>·<code>en.json</code>에 함께 넣음</td><td>next-intl 구조</td></tr>
+    <tr><td>8</td><td>주석·커밋 메시지는 한국어. 단계마다 브랜치 하나, 끝나면 <code>npm run build</code>·<code>npm run lint</code></td><td>프로젝트 지침</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s1"><div class="eyebrow">02 / Step 1 · 지금</div><h2>1단계: 새 찬양 히어로는 파일 7개로 만듭니다</h2>
+  <h3>0. 준비 (대표님)</h3>
+  <ul><li>유튜브에 'IBIG band 찬양' 재생목록을 만들고 「기다림 | ADVENT」를 넣기 → 재생목록 주소 전달</li><li>Claude가 Vercel 환경값 <code>YOUTUBE_PRAISE_PLAYLIST_ID</code>를 넣기 전에 확인받기</li></ul>
+  <h3>만들 파일과 하는 일</h3>
+  <div class="table"><table><thead><tr><th>순서</th><th>파일</th><th>하는 일</th><th>끝 기준</th></tr></thead><tbody>
+    <tr><td>1</td><td><code>src/types/praise.ts</code> <span class="pill wait">새 파일</span></td><td><code>PraiseVideo</code> 형태: videoId · title · name(곡 이름) · subtitle · scripture · tags · publishedAt · thumbnailUrl</td><td>타입 검사 통과</td></tr>
+    <tr><td>2</td><td><code>src/lib/youtube/praiseFeed.ts</code> <span class="pill wait">새 파일</span></td><td>재생목록 RSS(<code>youtube.com/feeds/videos.xml?playlist_id=…</code>)를 서버에서 읽음. <code>next: { revalidate: 900, tags: ['praise-feed'] }</code>. 새 패키지 없이 XML을 읽고, 제목을 " | "로 나눔. 고정·숨김 설정을 반영해 최신순 목록을 돌려줌. 실패하면 빈 목록(에러로 홈이 깨지지 않게)</td><td>「기다림」이 첫 번째로 나옴</td></tr>
+    <tr><td>3</td><td><code>src/app/api/praise/latest/route.ts</code> <span class="pill wait">새 파일</span></td><td>GET: 최신 찬양 목록 JSON(다른 사이트용). <code>corsHeaders</code> 적용. POST(관리자만, <code>verifyAdmin</code>): <code>revalidateTag('praise-feed')</code>로 '지금 새로고침'</td><td>ibigmission.org 주소에서 불러도 CORS 에러 없음</td></tr>
+    <tr><td>4</td><td><code>src/components/home/PraiseHero.tsx</code> <span class="pill wait">새 파일</span></td><td>클라이언트. 처음엔 큰 16:9 썸네일(<code>i.ytimg.com</code>) + 재생 버튼. 누르면 그 자리에 <code>youtube-nocookie.com/embed/…?autoplay=1</code>을 띄우고 <code>useMusicStore</code>의 <code>setIsPlaying(false)</code>로 음악을 멈춤. '새 찬양 · 날짜', 곡 이름(800 굵기), 부제·말씀, '유튜브에서 보기' 버튼</td><td>폰·컴퓨터 모두 누르면 재생, 소리 자동 재생 없음</td></tr>
+    <tr><td>5</td><td><code>src/components/home/PraiseStrip.tsx</code> <span class="pill wait">새 파일</span></td><td>지난 찬양 4개 작은 카드 줄. 누르면 히어로 자리에서 그 곡이 재생</td><td>375px에서 가로 넘침 없음(가로 밀기 허용)</td></tr>
+    <tr><td>6</td><td><code>src/app/[locale]/page.tsx</code> <span class="pill gray">고침</span></td><td>지금 파일 내용을 <code>src/components/home/HomeSections.tsx</code>(클라이언트)로 옮기고, <code>page.tsx</code>는 서버에서 <code>praiseFeed</code>를 읽어 <code>PraiseHero</code> + <code>PraiseStrip</code> + <code>HomeSections</code> 순으로 그림. 목록이 비면 지금의 <code>HeroBand</code> 화면</td><td>기존 홈 아래 칸들이 그대로 보임</td></tr>
+    <tr><td>7</td><td><code>src/app/[locale]/admin/praise/page.tsx</code> <span class="pill wait">새 파일</span></td><td>지금 히어로 미리보기, 곡 고정·숨김, '지금 새로고침' 버튼. <code>AdminNav</code>에 메뉴 추가</td><td>고정한 곡이 새로고침 뒤 히어로에 뜸</td></tr>
+  </tbody></table></div>
+  <h3>함께 고칠 것</h3>
+  <ul>
+    <li><code>next.config.ts</code>: 이미지 허용 주소에 <code>i.ytimg.com</code> 추가</li>
+    <li><code>messages/ko.json</code>·<code>en.json</code>: <code>home.praiseNew</code>, <code>praiseWatchYoutube</code>, <code>praisePlay</code>, <code>praisePrevious</code></li>
+    <li><code>/api/video-meta</code>: 관리자 확인(<code>verifyAdmin</code>) 추가, 유튜브 주소만 받기</li>
+  </ul>
+  <div class="fix"><b>Firestore 변경 (승인 필요):</b> 새 문서 1개 <code>settings/praiseHero</code> = <code>{ pinnedVideoId?: string, hiddenVideoIds: string[], updatedAt }</code>. <code>firestore.rules</code>에 <code>match /settings/{id} { allow read: if true; allow write: if isAdmin(); }</code> 추가. 기존 컬렉션은 건드리지 않습니다.</div>
+</section>
+
+<section id="s2"><div class="eyebrow">03 / Step 2 · 다음</div><h2>2단계: 메뉴·홈 정리는 주소를 없애지 않고 길만 다시 냅니다</h2>
+  <div class="table"><table><thead><tr><th>순서</th><th>파일</th><th>하는 일</th><th>끝 기준</th></tr></thead><tbody>
+    <tr><td>1</td><td><code>src/components/layout/Navigation.tsx</code></td><td>메뉴 6개: 찬양(/praise) · 음악 · 악보 · 셋리스트 · 묵상(/blog) · 소개(/about) + 검색 아이콘(/archive)</td><td>컴퓨터·폰 메뉴 모두 같은 6개</td></tr>
+    <tr><td>2</td><td><code>messages/*.json</code> <code>nav</code></td><td>'셑리스트'→'셋리스트', 'Seekers'→'신앙 질문', 찬양·묵상 추가</td><td>오타·영어 메뉴 없음</td></tr>
+    <tr><td>3</td><td><code>src/app/[locale]/praise/page.tsx</code></td><td>새 찬양(재생목록 전체) → 찬양과 가사(3s3k, 지금 그대로) → 다른 영상(Firestore <code>videos</code>)</td><td>/praise에서 모든 영상이 보임</td></tr>
+    <tr><td>4</td><td><code>next.config.ts</code> <code>redirects</code></td><td><code>/video</code> → <code>/praise#videos</code> (한·영 둘 다)</td><td>옛 주소가 새 위치로 넘어감</td></tr>
+    <tr><td>5</td><td><code>src/components/home/HomeSections.tsx</code></td><td>홈 순서: 새 음반 → 찬양팀 도구(악보·셋리스트 묶음) → 묵상(33 묵상·저널) → 함께하는 사역. 번지는 색 효과 제거</td><td>기획안 '새 홈 순서'와 같음</td></tr>
+    <tr><td>6</td><td>표기 통일</td><td>정하신 이름으로 <code>layout.tsx</code> 제목·설명(한국어), <code>messages</code>, 바닥글. 영상 구독 버튼 채널 고침</td><td>사이트 안에서 이름 한 가지</td></tr>
+    <tr><td>7</td><td><code>src/app/sitemap.ts</code></td><td>/praise 추가</td><td>sitemap.xml에 /praise</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="s3"><div class="eyebrow">04 / Step 3 · 다음</div><h2>3단계: 곡마다 한 페이지, 연결은 관리자 화면에서 고릅니다</h2>
+  <div class="table"><table><thead><tr><th>순서</th><th>파일</th><th>하는 일</th></tr></thead><tbody>
+    <tr><td>1</td><td><code>src/app/[locale]/praise/[videoId]/page.tsx</code> <span class="pill wait">새 파일</span></td><td>서버 컴포넌트. 영상 + 곡 정보 + 가사 + 음원(재생은 기존 플레이어로) + 악보 + '셋리스트에 넣기'. <code>generateMetadata</code>로 곡 이름·말씀을 제목·설명에</td></tr>
+    <tr><td>2</td><td><code>src/app/[locale]/admin/praise/page.tsx</code> 확장</td><td>'찬양 연결': 영상마다 음원 트랙(<code>music</code>)·악보(<code>sheets</code>)를 목록에서 골라 연결, 가사 붙여 넣기</td></tr>
+    <tr><td>3</td><td><code>PraiseHero.tsx</code></td><td>연결된 것이 있으면 '가사 · 음원 · 악보 · 자세히' 버튼 보이기</td></tr>
+    <tr><td>4</td><td><code>sitemap.ts</code></td><td>곡 페이지 주소를 재생목록에서 만들어 넣기</td></tr>
+  </tbody></table></div>
+  <div class="fix"><b>Firestore 변경 (승인 필요):</b> 새 컬렉션 <code>praiseLinks/{videoId}</code> = <code>{ trackId?, albumId?, sheetId?, lyricsKo?, lyricsEn?, updatedAt }</code>. 읽기 공개, 쓰기 관리자. <code>music</code>·<code>sheets</code>에는 아무것도 더하지 않고 ID로만 가리킵니다. 가사가 3s3k.org에 이미 있으면 그쪽을 먼저 씁니다.</div>
+</section>
+
+<section id="s4"><div class="eyebrow">05 / Step 4 · 나중</div><h2>4단계: 보이지 않는 곳을 정리합니다</h2>
+  <div class="grid">
+    <article class="card"><div class="num">01</div><h3>서버에서 미리 그리기</h3><code>music</code>·<code>video</code>·<code>blog</code> 페이지를 홈처럼 '서버 page + 클라이언트 컴포넌트'로 나눔. 한 번에 한 페이지씩.</article>
+    <article class="card"><div class="num">02</div><h3>영상 페이지 디자인</h3>검은 머리·빨간 버튼 → 종이색 바탕, 녹슨 주황 버튼.</article>
+    <article class="card"><div class="num">03</div><h3>루트 정리</h3><code>check_db.js</code>, <code>modify.py</code> 등 일회성 스크립트 14개와 <code>lint-results.txt</code>를 <code>scripts/archive/</code>로 옮기거나 지우기 (대표님 확인 후).</article>
+    <article class="card"><div class="num">04</div><h3>개발 규칙 문서</h3>ibigband-feature-dev의 디자인 항목과 Next 버전(지금 16.1.6)을 지금 기준으로 고치기.</article>
+  </div>
+</section>
+
+<section id="check"><div class="eyebrow">06 / Release</div><h2>단계마다 배포 전에 이 목록을 다 확인합니다</h2>
+  <div class="card check"><p>배포 전 확인</p>
+    <label><input type="checkbox"><code>npm run build</code> 에러 없음, <code>npm run lint</code> 새 경고 없음</label>
+    <label><input type="checkbox">Vercel 미리보기 주소에서 컴퓨터 너비·폰 375px 모두 확인, 가로 넘침 없음</label>
+    <label><input type="checkbox">히어로: 재생 버튼으로 재생, 음악 플레이어가 멈춤, 소리 자동 재생 없음</label>
+    <label><input type="checkbox">유튜브 목록을 못 읽게 막아도 홈이 일러스트 화면으로 열림</label>
+    <label><input type="checkbox"><code>/api/tracks</code>·<code>/api/sheets</code>·<code>/api/media</code> 응답 모양 그대로 (giljabi.com·ibigmission.org 음악 재생 확인)</label>
+    <label><input type="checkbox">새 Firestore 문서·컬렉션이 있으면 <code>firestore.rules</code> 배포까지 끝냄</label>
+    <label><input type="checkbox">글자 대비 4.5:1, 12px 이상, 버튼 누르는 영역 44px 이상</label>
+    <label><input type="checkbox">한국어·영어(/en) 둘 다 열어 봄</label>
+    <label><input type="checkbox">배포 뒤 운영 주소(https://www.ibigband.com)에서 다시 확인, 작업 기록 남기기</label>
+  </div>
+</section>
+
+<section id="risk"><div class="eyebrow">07 / Risks</div><h2>위험은 셋, 모두 되돌릴 길이 있습니다</h2>
+  <div class="table"><table><thead><tr><th>위험</th><th>어떻게 막나</th><th>되돌리기</th></tr></thead><tbody>
+    <tr><td>유튜브 공개 목록 주소가 바뀌거나 막힘</td><td>마지막으로 읽은 목록을 15분 캐시로 보관, 실패 시 일러스트 화면</td><td>환경값을 지우면 지금의 홈과 같아짐</td></tr>
+    <tr><td>홈을 서버/클라이언트로 나누다 기존 칸이 깨짐</td><td>기존 코드를 그대로 옮기기만 하고 고치지 않음 (1단계)</td><td>Vercel에서 이전 배포로 되돌리기</td></tr>
+    <tr><td>메뉴 변경으로 옛 링크가 끊김</td><td>주소는 없애지 않고 넘겨 주기만 추가</td><td><code>redirects</code> 줄 삭제</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="decide"><div class="eyebrow">08 / Decisions</div><h2>승인해 주시면 0·1단계부터 시작합니다</h2>
+  <div class="card check" id="checks"><p>확인한 항목 <b id="score"></b></p>
+    <label><input type="checkbox">작업 원칙 8가지 승인 (특히 디자인은 CLAUDE.md 기준)</label>
+    <label><input type="checkbox">1단계 파일 7개 구성과 순서 승인</label>
+    <label><input type="checkbox">Firestore 새 문서 <code>settings/praiseHero</code> 승인</label>
+    <label><input type="checkbox">3단계 새 컬렉션 <code>praiseLinks</code>는 3단계 시작 때 다시 확인</label>
+    <label><input type="checkbox">단계마다 운영 배포 (각 단계 끝에 대표님 확인 후)</label>
+  </div>
+  <div class="heroquote" style="margin-top:24px">작게 짓고, 자주 올리고, 언제든 되돌릴 수 있게.<br><small style="color:#bcd6d2">Build small, ship often, always reversible.</small></div>
+</section>
+
+<section id="appendix"><div class="eyebrow">Appendix</div><h2>근거와 검증 범위</h2>
+  <ul>
+    <li>코드에서 확인: <code>corsHeaders</code>, <code>handlePreflight</code> (<code>src/lib/api/cors.ts</code>), <code>verifyAdmin</code> (<code>src/lib/api-auth.ts</code>), <code>setIsPlaying</code> (<code>useMusicStore</code>), 이미지 허용 주소 (<code>next.config.ts</code>, 지금 unsplash·Firebase Storage만), Firestore 규칙에 <code>settings</code> 없음, 영상 삽입을 막는 보안 헤더 없음.</li>
+    <li>유튜브 공개 목록: 채널·재생목록 RSS는 키 없이 최근 15개를 줌 (채널 RSS로 확인, 재생목록 RSS는 재생목록을 받은 뒤 확인).</li>
+    <li>확인 못 한 것: Vercel 환경값 현황, 관리자 화면 실제 동작, 운영 화면 모습.</li>
+  </ul>
+  <p class="note">기간·'15분'은 가설입니다. 작업하며 실제 시간을 보고 고칩니다.</p>
+</section>
+</main>
+<footer>IBIG band · ibigband.com 리뉴얼 구축 지시서 v1 · 2026-11-30 · 내부 문서</footer>
+<script>{const c=[...document.querySelectorAll('#checks input')],s=document.getElementById('score');if(s){const f=()=>s.textContent=c.filter(x=>x.checked).length+' / '+c.length;c.forEach(x=>x.addEventListener('change',f));f();}}</script>
+</body></html>

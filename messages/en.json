@@ -100,7 +100,13 @@
     "printTitle": "Print for US worship teams and churches",
     "printBody": "Bulletins, event flyers, vinyl banners and roll-up stands. Shipping is included and every file is checked by a person. Order Christmas invitations by late November.",
     "printButton": "See church printing",
-    "printNotice": "For churches and organizations in the US; ships within the US only."
+    "printNotice": "For churches and organizations in the US; ships within the US only.",
+    "praiseNew": "New song",
+    "praiseFromList": "Worship song",
+    "praisePlay": "Play",
+    "praiseWatchYoutube": "Watch on YouTube",
+    "praisePrevious": "Earlier songs",
+    "praisePlayAria": "Play {name}"
   },
   "about": {
     "title": "About ibiGband",

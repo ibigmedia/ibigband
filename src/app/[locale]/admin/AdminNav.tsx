@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Music, FileText, Users, Video, DollarSign, Calendar, Mail, Library } from 'lucide-react';
+import { LayoutDashboard, Music, FileText, Users, Video, DollarSign, Calendar, Mail, Library, Star } from 'lucide-react';
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -13,6 +13,7 @@ const navItems = [
   { href: '/admin/mail', label: '보고 및 이메일', icon: Mail },
   { href: '/admin/sheets', label: 'Sheets DB', icon: Music },
   { href: '/admin/music', label: '음반 관리', icon: Music },
+  { href: '/admin/praise', label: '찬양 히어로', icon: Star },
   { href: '/admin/video', label: '영상 관리', icon: Video },
   { href: '/admin/blog', label: 'Blog 컨텐츠', icon: FileText },
   { href: '/admin/seekers', label: 'Seekers 관리', icon: FileText },

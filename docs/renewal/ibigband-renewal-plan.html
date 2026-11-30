@@ -1,0 +1,200 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ibigband.com 리뉴얼 기획안</title><style>
+/* IBIG 기획안 스타일 v1 (2026-11-27, 위코리안 마스터플랜 v2에서 정함). 이 블록은 그대로 두고 아래 본문만 바꿉니다. */
+:root{--ink:#182a39;--muted:#5d6e79;--line:#dce3e6;--paper:#fff;--bg:#f4f6f5;--accent:#286b69;--warn:#a2461a;--hero:#172e37}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.8;word-break:keep-all}
+a{color:var(--accent)}
+header{background:var(--hero);color:#fff;padding:80px max(6vw,24px) 70px}header .wrap{max-width:1100px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:var(--accent)}header .eyebrow{color:#a8d3cc}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.12;letter-spacing:-.05em;margin:25px 0}
+header p{font-size:clamp(17px,2.5vw,24px);color:#d3e2e2;max-width:800px}header .meta{font-size:15px}header .meta a{color:#a8d3cc}
+nav{position:sticky;top:0;z-index:3;background:#fffffff5;border-bottom:1px solid var(--line);padding:12px 5%;display:flex;gap:24px;overflow:auto;white-space:nowrap;align-items:center}
+nav a{text-decoration:none;font-size:13px;font-weight:700;color:var(--ink)}
+nav button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+main{max-width:1120px;margin:auto;padding:20px 24px 70px}
+section{padding:46px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+h2{font-size:clamp(25px,3vw,37px);letter-spacing:-.04em;line-height:1.3;margin:8px 0 24px}h3{font-size:19px;letter-spacing:-.02em;margin:24px 0 10px}
+p{margin:10px 0 16px}.lead{font-size:21px;line-height:1.7}.muted,small{color:var(--muted)}.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:23px}.card h3{margin:7px 0}
+.num{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.quote{border-left:4px solid var(--accent);padding:18px 24px;background:#e8f1ef;font-size:22px;font-weight:700;margin:24px 0}
+.table{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf2f1;font-weight:700}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:11px;border-radius:20px;padding:3px 10px;background:#e4efeb;color:#1f5654;font-weight:700;white-space:nowrap}.pill.wait{background:#fbeee6;color:var(--warn)}.pill.gray{background:#eef0f1;color:#4b5760}
+.flow{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap;margin:20px 0}.flow div{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);padding:16px;border-radius:9px;text-align:center;font-weight:700}.flow span{align-self:center;color:var(--accent)}
+.track{height:12px;display:flex;border-radius:10px;overflow:hidden;margin:20px 0}.track b{background:var(--accent)}.track i{background:#b9c9c5}
+.bar{background:#e4ebe9;height:10px;border-radius:8px;overflow:hidden}.bar b{display:block;background:var(--accent);height:100%}
+.heroquote{background:var(--hero);color:#fff;padding:35px;border-radius:14px;font-size:25px;line-height:1.6}
+.fix{background:#fffaf3;border:1px solid #efd9c4;border-radius:12px;padding:20px 24px;margin:18px 0}.fix b{color:var(--warn)}
+.check label{display:block;padding:10px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{accent-color:var(--accent);margin-right:9px}
+input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #cbd5d5;border-radius:6px;font:inherit;margin-top:5px;background:#fff}
+pre{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--line);padding:24px;border-radius:12px}.copy{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:8px;cursor:pointer}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:600px){.split{grid-template-columns:1fr}header{padding:55px 24px}section{padding:32px 0}.flow span{display:none}.flow div{min-width:45%}th,td{padding:10px;min-width:100px}}
+@media print{body{background:#fff;font-size:10pt}nav,.copy{display:none}header{padding:30px;color:var(--ink);background:#fff;border-bottom:2px solid var(--accent)}header p,header .eyebrow,header .meta a{color:var(--ink)}main{padding:0}section{padding:20px 0}.card,.table,.heroquote,.fix{break-inside:avoid}.heroquote{background:#e8f1ef;color:var(--ink)}h2,h3{break-after:avoid}a{color:inherit;text-decoration:none}}
+</style></head><body>
+
+<header><div class="wrap">
+  <div class="eyebrow">IBIG band · 리뉴얼 기획안 · 2026 겨울</div>
+  <h1>홈 첫 화면은<br>새 찬양이 엽니다.</h1>
+  <p>ibigband.com을 '자료 저장소'에서 '새 찬양이 계속 올라오는 곳'으로 바꾸는 분석과 기획입니다.</p>
+  <p class="meta">v1 · 2026-11-30 · 승인 전 · 함께 볼 것: <a href="ibigband-renewal-build-guide.html">구축 지시서</a></p>
+</div></header>
+
+<nav><a href="#summary">요약</a><a href="#now">현재 사이트</a><a href="#issues">문제와 기회</a><a href="#direction">디자인 방향</a><a href="#ia">메뉴</a><a href="#hero">새 찬양 히어로</a><a href="#newsong">새 곡 올리기</a><a href="#features">기능 개선</a><a href="#decide">정할 것</a><a href="#appendix">근거</a><button onclick="window.print()">인쇄 / PDF</button></nav>
+<main>
+
+<section id="summary"><div class="eyebrow">00 / Summary</div><h2>유튜브에 찬양을 올리면 홈 첫 화면이 저절로 바뀌게 합니다</h2>
+  <p class="lead">지금 홈은 밴드 일러스트와 "찬양이 멈추지 않는 아카이브"라는 문장으로 시작하고, 새 찬양 영상은 관리자가 따로 등록해야만 사이트에 보입니다. 리뉴얼의 중심은 하나입니다. <b>유튜브의 '찬양' 재생목록에 넣은 가장 최근 곡이 홈 맨 위에 크게 뜨게 하는 것.</b></p>
+  <div class="quote">새 찬양을 올리는 일은 유튜브에서 끝납니다. 사이트는 따라옵니다.</div>
+  <div class="table"><table><thead><tr><th>무엇을</th><th>지금</th><th>리뉴얼 후</th></tr></thead><tbody>
+    <tr><td>홈 첫 화면</td><td>일러스트, 문구, 악보·셋리스트 버튼</td><td><b>최신 찬양 영상 히어로</b> (예: 「기다림 | ADVENT」), 아래에 지난 찬양 줄</td></tr>
+    <tr><td>새 곡 추가</td><td>관리자 화면에서 유튜브 주소를 직접 붙여 넣고 저장</td><td><b>유튜브 재생목록에 넣기만 하면</b> 15분 안에 자동으로 반영 (가설)</td></tr>
+    <tr><td>메뉴</td><td>7개(음악·영상·악보·저장소·Seekers·블로그·셑리스트). '찬양과 가사'·'소개'는 메뉴에 없음</td><td><b>6개</b>: 찬양 · 음악 · 악보 · 셋리스트 · 묵상 · 소개 + 검색</td></tr>
+    <tr><td>곡 한 개의 정보</td><td>영상·음원·가사·악보가 다른 페이지, 다른 사이트에 흩어짐</td><td>곡마다 <b>한 페이지</b>에 영상·가사·음원·악보를 모음 (다음 단계)</td></tr>
+  </tbody></table></div>
+  <p class="note">순서: 지금(12월 첫 주) 새 찬양 히어로 → 다음 메뉴·홈 정리 → 그다음 곡 페이지. 대림절 기간에 「기다림」이 홈에 뜨도록 히어로를 가장 먼저 합니다.</p>
+</section>
+
+<section id="now"><div class="eyebrow">01 / Today</div><h2>지금 사이트는 기능이 많지만, 첫 화면에서 새 찬양이 보이지 않습니다</h2>
+  <p>코드(이 작업 폴더, 마지막 커밋 152ad3b)와 운영 사이트·유튜브 채널을 2026-11-30에 확인한 내용입니다.</p>
+  <h3>구조</h3>
+  <div class="table"><table><thead><tr><th>구역</th><th>주소</th><th>내용과 데이터 위치</th><th>상태</th></tr></thead><tbody>
+    <tr><td>홈</td><td>/</td><td>일러스트 → 새 음반 5 → 영상 4 → 악보 8 → 저널 4 → 33 묵상·새 노래 이야기 → 저장소 안내 → 인쇄 안내</td><td><span class="pill">운영 중</span></td></tr>
+    <tr><td>음악</td><td>/music</td><td>앨범·싱글 듣기, 한·영·스페인어 가사. Firestore <code>music</code>, MP3는 Firebase Storage. 운영 API 기준 <b>트랙 55곡</b></td><td><span class="pill">운영 중</span></td></tr>
+    <tr><td>영상</td><td>/video</td><td>관리자가 직접 등록한 영상. Firestore <code>videos</code></td><td><span class="pill wait">수동 등록</span></td></tr>
+    <tr><td>악보</td><td>/sheets</td><td>무료·프리미엄 악보, PayPal 결제. 공개 목록 기준 <b>7개</b></td><td><span class="pill">운영 중</span></td></tr>
+    <tr><td>찬양과 가사</td><td>/praise</td><td>3s3k.org 운영실에서 가져와 그리는 가사·새 노래 이야기·스토리보드</td><td><span class="pill wait">메뉴에 없음</span></td></tr>
+    <tr><td>셋리스트</td><td>/setlist</td><td>찬양팀용 순서 만들기, 가사 띄우기, PDF 큐시트 (가장 큰 페이지, 1,435줄)</td><td><span class="pill">운영 중</span></td></tr>
+    <tr><td>저장소 · Seekers · 블로그</td><td>/archive · /seekers · /blog</td><td>전체 검색, 신앙 질문 모음, 저널</td><td><span class="pill">운영 중</span></td></tr>
+    <tr><td>소개 · 문의 · 프리미엄</td><td>/about · /contact · /premium</td><td>소개는 바닥글에만 있음</td><td><span class="pill">운영 중</span></td></tr>
+  </tbody></table></div>
+  <h3>유튜브 채널 (@IBIG-band)</h3>
+  <p>최근 15개 영상 중 <b>찬양은 「기다림 | ADVENT」(11/30) 하나</b>이고, 나머지는 아이빅 33 묵상(긴 영상·쇼츠), 신앙 Q&amp;A, 힙합 묵상입니다. 그래서 "채널의 가장 최근 영상"을 그대로 히어로에 올리면 묵상 쇼츠가 뜹니다. <b>찬양만 고르는 장치가 꼭 필요합니다.</b> 채널 표시 이름도 지금은 'Hyunggon Back'으로 나옵니다.</p>
+</section>
+
+<section id="issues"><div class="eyebrow">02 / Findings</div><h2>문제 8가지, 대부분은 '흩어져 있다'는 한 가지 문제입니다</h2>
+  <div class="table"><table><thead><tr><th>#</th><th>문제 (확인한 사실)</th><th>왜 아쉬운가</th><th>기회</th></tr></thead><tbody>
+    <tr><td>1</td><td>홈 첫 화면이 일러스트와 일반적인 문구. 새 찬양은 화면 아래 '영상' 칸에, 그것도 수동 등록해야 나옴</td><td>방문자가 "지금 이 밴드가 무엇을 부르는지" 모름</td><td>최신 찬양 히어로</td></tr>
+    <tr><td>2</td><td>새 영상을 사이트에 올리려면 관리자 화면에서 주소를 붙여 넣어야 함 (<code>admin/video</code>)</td><td>곡이 늘수록 손이 가고 빠뜨리기 쉬움</td><td>유튜브 재생목록 자동 연결</td></tr>
+    <tr><td>3</td><td>메뉴 7개에 '찬양과 가사'와 '소개'가 없고, '셑리스트' 오타, 'Seekers'만 영어</td><td>가장 중요한 찬양이 메뉴에서 안 보임</td><td>메뉴 6개로 다시 묶기</td></tr>
+    <tr><td>4</td><td>곡 하나의 영상(유튜브)·가사(3s3k.org)·음원(<code>music</code>)·악보(<code>sheets</code>)가 서로 연결되지 않음</td><td>찬양팀이 한 곡을 준비하려면 네 곳을 돌아다님</td><td>곡마다 한 페이지</td></tr>
+    <tr><td>5</td><td>홈·음악·영상·블로그가 브라우저에서 데이터를 읽어 그림(<code>"use client"</code>)</td><td>처음 열 때 빈 칸이 잠깐 보이고, 검색엔진이 곡 제목을 못 읽음</td><td>서버에서 미리 그리기</td></tr>
+    <tr><td>6</td><td>사이트맵에 /praise 없음, 곡·글 상세 주소 없음. 사이트 설명이 영어 한 줄("Contemporary Warmth Archive…")</td><td>"대림절 찬양" 같은 검색에 안 걸림</td><td>곡 페이지 + 한국어 설명</td></tr>
+    <tr><td>7</td><td>이름 표기가 제각각: ibiGband · iBigBand · IBIG Band · iBigMedia. 영상 페이지의 '유튜브 구독' 버튼은 <b>@dkdlqlr</b> 채널로 감</td><td>같은 밴드인지 헷갈림, 구독이 다른 채널로 감</td><td>표기 하나로 통일</td></tr>
+    <tr><td>8</td><td>영상 페이지 머리가 검은 바탕 + 빨간 버튼. 홈 저장소 안내에 번지는 색 효과. 저장소 루트에 일회성 스크립트 14개</td><td>길잡이 계열 디자인 규칙과 어긋남, 관리 부담</td><td>리뉴얼 때 함께 정리</td></tr>
+  </tbody></table></div>
+  <div class="fix"><b>보안 메모:</b> <code>/api/video-meta</code>는 로그인 확인 없이 아무 주소나 서버가 대신 열어 줍니다. 새 찬양 기능을 만들면서 유튜브 주소만 받도록 바꾸거나 관리자만 쓰게 막습니다.</div>
+</section>
+
+<section id="direction"><div class="eyebrow">03 / Design</div><h2>디자인은 지금의 종이색·먹색·주황을 지키고, 화면의 주인공만 바꿉니다</h2>
+  <p>11월에 길잡이 계열로 바꾼 디자인(종이색 바탕, 먹색 글자, 주황 포인트, 라이트 모드)은 그대로 둡니다. 새로 하는 일은 <b>무엇을 크게 보여 줄지</b>를 정하는 것입니다.</p>
+  <div class="grid">
+    <article class="card"><div class="num">01</div><h3>영상이 주인공</h3>홈 첫 화면의 60% 이상을 최신 찬양 영상 한 편이 차지합니다. 일러스트(<code>HeroBand</code>)는 소개 페이지나 빈 화면용으로 옮깁니다.</article>
+    <article class="card"><div class="num">02</div><h3>곡 이름은 크게, 말씀은 함께</h3>유튜브 제목 「기다림 | ADVENT | 요한계시록 22:20 | 대림절 찬양」을 나눠서 <b>곡 이름 · 부제 · 말씀 · 분류</b>로 보여 줍니다.</article>
+    <article class="card"><div class="num">03</div><h3>찬양팀을 위한 다음 걸음</h3>영상 아래에 '가사 보기 · 음원 듣기 · 악보 받기 · 셋리스트에 넣기' 버튼. 있는 것만 보입니다.</article>
+    <article class="card"><div class="num">04</div><h3>조용하게</h3>소리가 나는 자동 재생은 하지 않습니다. 사진(썸네일)을 누르면 그 자리에서 재생되고, 음악 플레이어는 잠시 멈춥니다.</article>
+  </div>
+  <div class="split" style="margin-top:16px">
+    <div class="card"><div class="num">KEEP</div><ul><li>배경 #F5F2EC, 카드 #FFFDF9, 먹색 #121110</li><li>주황 #E8481C(표시), 녹슨 주황 #B3350F(글자·버튼)</li><li>Inter + Noto Sans KR, 로고만 손글씨</li><li>글자 대비 4.5:1 이상, 12px 이상</li></ul></div>
+    <div class="card"><div class="num">CHANGE</div><ul><li>홈 첫 화면 → 새 찬양 히어로</li><li>영상 페이지의 검은 머리·빨간 버튼 → 종이색 바탕</li><li>번지는 색 효과 → 단색 카드</li><li>이름 표기 하나로 (정하실 것)</li></ul></div>
+  </div>
+</section>
+
+<section id="ia"><div class="eyebrow">04 / Menu</div><h2>메뉴는 7개에서 6개로, '찬양'을 맨 앞에</h2>
+  <div class="split">
+    <div class="card"><div class="num">지금</div><p>음악 · 영상 · 악보 · 저장소 · Seekers · 블로그 · 셑리스트</p><p class="muted">'찬양과 가사'(/praise), '소개'(/about)는 메뉴에 없음</p></div>
+    <div class="card"><div class="num">새 메뉴</div><p><b>찬양 · 음악 · 악보 · 셋리스트 · 묵상 · 소개</b> + 검색 아이콘</p><p class="muted">로그인·마이페이지·언어 선택은 오른쪽 그대로</p></div>
+  </div>
+  <div class="table"><table><thead><tr><th>새 메뉴</th><th>들어가는 것</th><th>주소</th></tr></thead><tbody>
+    <tr><td><b>찬양</b></td><td>새 찬양(유튜브 재생목록) · 찬양과 가사(3s3k.org) · 다른 영상(지금의 영상 페이지 내용)</td><td>/praise (기존 /video는 /praise로 이어지게)</td></tr>
+    <tr><td><b>음악</b></td><td>앨범·싱글 듣기 (지금 그대로)</td><td>/music</td></tr>
+    <tr><td><b>악보</b></td><td>악보 라이브러리, 프리미엄</td><td>/sheets</td></tr>
+    <tr><td><b>셋리스트</b></td><td>찬양팀 도구 (오타 고침)</td><td>/setlist</td></tr>
+    <tr><td><b>묵상</b></td><td>아이빅 33 묵상 · 저널(블로그) · 신앙 질문(Seekers)</td><td>/blog를 묵상 첫 화면으로, /seekers는 그대로</td></tr>
+    <tr><td><b>소개</b></td><td>밴드 소개, 함께하는 사역, 문의</td><td>/about</td></tr>
+    <tr><td>검색 아이콘</td><td>지금의 '저장소' 전체 검색</td><td>/archive</td></tr>
+  </tbody></table></div>
+  <h3>새 홈 순서</h3>
+  <div class="flow"><div>① 새 찬양 히어로</div><span>→</span><div>② 지난 찬양 줄</div><span>→</span><div>③ 새 음반</div><span>→</span><div>④ 찬양팀 도구<br><small>악보·셋리스트</small></div><span>→</span><div>⑤ 묵상</div><span>→</span><div>⑥ 함께하는 사역</div></div>
+  <p class="note">기존 주소는 하나도 없애지 않습니다. 옮기는 곳은 넘겨 주기(redirect)로 이어 줍니다.</p>
+</section>
+
+<section id="hero"><div class="eyebrow">05 / Hero</div><h2>히어로는 유튜브 '찬양' 재생목록의 가장 최근 곡을 저절로 띄웁니다</h2>
+  <div class="flow"><div>유튜브 '찬양' 재생목록</div><span>→</span><div>사이트 서버가 15분마다 확인 <small>(가설)</small></div><span>→</span><div>가장 최근 곡 = 히어로</div><span>→</span><div>그 아래 지난 곡 4개</div></div>
+  <div class="grid">
+    <article class="card"><span class="pill">추천</span><h3>재생목록으로 고르기</h3>유튜브에 'IBIG band 찬양' 재생목록을 하나 두고, 찬양만 거기에 넣습니다. 묵상 쇼츠·Q&amp;A는 자동으로 빠집니다. 유튜브가 공개로 주는 새 영상 목록(RSS)을 읽으므로 <b>API 키도 비용도 필요 없습니다.</b></article>
+    <article class="card"><div class="num">대안</div><h3>제목으로 거르기</h3>채널 전체에서 '#Shorts', '묵상', 'Q&amp;A'가 든 제목을 빼는 방식. 제목을 바꾸면 틀어지기 쉬워 추천하지 않습니다.</article>
+    <article class="card"><div class="num">덮어쓰기</div><h3>관리자가 고정하기</h3>특별 주간(성탄, 부활절)에는 관리자 화면에서 특정 곡을 히어로에 고정하거나, 특정 곡을 숨길 수 있습니다.</article>
+  </div>
+  <h3>히어로에 보이는 것</h3>
+  <div class="table"><table><thead><tr><th>칸</th><th>예: 「기다림 | ADVENT」</th><th>어디서</th></tr></thead><tbody>
+    <tr><td>작은 표시</td><td>새 찬양 · 2026.11.30</td><td>유튜브 공개일</td></tr>
+    <tr><td>곡 이름</td><td>기다림</td><td>제목의 첫 칸</td></tr>
+    <tr><td>부제 · 말씀</td><td>ADVENT · 요한계시록 22:20</td><td>제목의 나머지 칸 (" | "로 나눔)</td></tr>
+    <tr><td>영상</td><td>큰 16:9 사진 → 누르면 그 자리에서 재생</td><td>유튜브</td></tr>
+    <tr><td>버튼</td><td>유튜브에서 보기 · 가사 · 음원 · 악보</td><td>연결된 것만 보임 (가사·음원·악보 연결은 다음 단계)</td></tr>
+  </tbody></table></div>
+  <p class="note">유튜브 목록을 못 읽는 순간에는 마지막으로 읽은 목록을 보여 주고, 그것도 없으면 지금의 일러스트 화면이 나옵니다. 홈이 빈 화면이 되는 일은 없습니다.</p>
+</section>
+
+<section id="newsong"><div class="eyebrow">06 / Workflow</div><h2>새 곡을 올리는 일은 3단계, 사이트 관리자 화면은 필요 없습니다</h2>
+  <div class="flow"><div>1. 유튜브에 찬양 공개</div><span>→</span><div>2. 'IBIG band 찬양' 재생목록에 넣기</div><span>→</span><div>3. 15분쯤 뒤 홈 확인</div></div>
+  <div class="split">
+    <div class="card"><div class="num">제목 쓰는 법</div><p><code>곡 이름 | 부제 | 말씀 | 분류</code></p><p class="muted">예: 기다림 | ADVENT | 요한계시록 22:20 | 대림절 찬양. 지금 쓰시는 방식 그대로입니다.</p></div>
+    <div class="card"><div class="num">더 하고 싶을 때 (선택)</div><ul><li>바로 보고 싶으면: 관리자 화면 '지금 새로고침'</li><li>가사·음원·악보를 붙이려면: 관리자 '찬양 연결'에서 곡을 고르고 연결 (다음 단계)</li></ul></div>
+  </div>
+</section>
+
+<section id="features"><div class="eyebrow">07 / Features</div><h2>기능 개선은 '지금 · 다음 · 나중' 세 묶음으로</h2>
+  <div class="grid">
+    <article class="card"><span class="pill">지금</span><h3>새 찬양 히어로</h3>재생목록 자동 연결, 히어로, 지난 찬양 줄, 관리자 고정·새로고침, 다른 사이트용 API(<code>/api/praise/latest</code>), video-meta 보안 정리.<p class="muted">대림절 기간에 「기다림」을 홈에 올리려면 이번 주가 맞습니다.</p></article>
+    <article class="card"><div class="num">NEXT</div><h3>메뉴와 홈 정리</h3>메뉴 6개, 홈 순서 재배치, 영상 페이지를 찬양으로 합치기, 이름 표기 통일, 오타·영어 메뉴 정리, 검은 머리·번지는 색 정리.</article>
+    <article class="card"><div class="num">NEXT</div><h3>곡마다 한 페이지</h3><code>/praise/[영상ID]</code>: 영상 + 가사 + 음원 + 악보 + '셋리스트에 넣기'. 관리자 '찬양 연결' 화면. 검색엔진용 설명과 사이트맵.</article>
+    <article class="card"><div class="num">LATER</div><h3>서버에서 미리 그리기</h3>음악·영상·블로그 페이지를 서버에서 미리 그려 처음 열 때 빈 칸 없애기. 루트의 일회성 스크립트 정리.</article>
+  </div>
+  <div class="fix"><b>일부러 하지 않는 것:</b> 다크 모드 · 멤버십/결제 구조 변경 · 기존 Firestore 컬렉션(<code>music</code>, <code>sheets</code>, <code>videos</code>…) 구조 변경 · <code>/api/tracks</code> 등 기존 API 주소 변경(giljabi.com·ibigmission.org가 씀) · 전역 음악 플레이어 교체 · 유튜브 Data API 키 도입(지금은 공개 목록으로 충분, 키 관리와 사용량 한도 부담) · 소리 나는 자동 재생.</div>
+  <h3>일정 (가설)</h3>
+  <div class="table"><table><thead><tr><th>기간</th><th>할 일</th><th>끝 기준</th><th>누가</th></tr></thead><tbody>
+    <tr><td><b>12/1–12/5</b></td><td>재생목록 정하기, 새 찬양 히어로</td><td>운영 홈 첫 화면에 「기다림」이 뜨고, 재생목록에 곡을 넣으면 15분 안에 바뀜</td><td>대표님(재생목록) · Claude(개발)</td></tr>
+    <tr><td><b>12/8–12/12</b></td><td>메뉴 6개, 홈 순서, 영상→찬양 합치기, 표기 통일</td><td>새 메뉴로 모든 기존 주소에 갈 수 있음, 폰(375px)에서 넘침 없음</td><td>Claude · 대표님 확인</td></tr>
+    <tr><td><b>12/15–12/19</b></td><td>곡 페이지, 찬양 연결 관리자 화면</td><td>「기다림」 페이지에 영상·가사·음원·악보가 한곳에</td><td>Claude · 대표님(연결 입력)</td></tr>
+    <tr><td><b>1월</b></td><td>서버에서 미리 그리기, 정리</td><td>홈·음악 페이지를 처음 열 때 빈 칸이 보이지 않음</td><td>Claude</td></tr>
+  </tbody></table></div>
+  <p class="note">날짜는 가설입니다. 성탄 전 배포를 우선해 1·2단계만 먼저 끝내도 됩니다.</p>
+</section>
+
+<section id="decide"><div class="eyebrow">08 / Decisions</div><h2>시작 전에 정하실 것 7가지</h2>
+  <div class="card check" id="checks"><p>확인한 항목 <b id="score"></b></p>
+    <label><input type="checkbox">유튜브에 'IBIG band 찬양' 재생목록을 만들거나 쓸 재생목록을 정하고, 그 주소를 알려 주기 (채널에 재생목록이 18개 있지만 이름은 확인하지 못했습니다)</label>
+    <label><input type="checkbox">히어로 방식 승인: 재생목록 자동 + 관리자 고정 (추천)</label>
+    <label><input type="checkbox">새 메뉴 6개(찬양·음악·악보·셋리스트·묵상·소개) 승인</label>
+    <label><input type="checkbox">이름 표기 하나 고르기: IBIG band / ibiGband / 아이빅밴드</label>
+    <label><input type="checkbox">영상 페이지 '구독' 버튼을 @IBIG-band로 바꿀지 (지금은 @dkdlqlr)</label>
+    <label><input type="checkbox">유튜브 채널 표시 이름 'Hyunggon Back'을 바꿀지 (유튜브에서 직접)</label>
+    <label><input type="checkbox">'지금' 묶음(히어로)만 먼저 배포하고 나머지는 이어서 진행할지</label>
+  </div>
+  <div class="heroquote" style="margin-top:24px">찬양이 올라가면, 사이트가 먼저 노래합니다.<br><small style="color:#bcd6d2">When a new song goes up, the home page sings it first.</small></div>
+</section>
+
+<section id="appendix"><div class="eyebrow">Appendix</div><h2>근거와 검증 범위</h2>
+  <h3>확인한 것 (2026-11-30)</h3>
+  <ul>
+    <li>코드: 작업 폴더 <code>orca/workspaces/ibigband/gannet</code>, 커밋 152ad3b. 홈(<code>src/app/[locale]/page.tsx</code>), 메뉴(<code>Navigation.tsx</code>), 영상 관리(<code>admin/video</code>), 영상 형태(<code>types/video.ts</code>), <code>/api/video-meta</code>, 사이트맵, Firestore 규칙, 문구(<code>messages/ko.json</code>).</li>
+    <li>운영 사이트: 홈·/praise 응답 정상(200). <code>/api/tracks</code> 55곡, <code>/api/sheets/list</code> 7개.</li>
+    <li>유튜브: @IBIG-band 채널 ID <code>UC6XS0YiwUkDLWfVxClMSNwQ</code>, 공개 새 영상 목록(RSS) 최근 15개, 재생목록 18개 존재.</li>
+  </ul>
+  <h3>확인하지 못한 것</h3>
+  <ul>
+    <li>운영 사이트를 브라우저 화면으로 직접 보지는 않았습니다 (코드로 판단).</li>
+    <li>유튜브 재생목록 이름, 관리자 화면 안쪽, 방문 통계, <code>videos</code>·<code>blogs</code> 개수.</li>
+    <li>'15분 안에 반영', 일정은 가설입니다. 유튜브 공개 목록은 최근 15개까지만 줍니다.</li>
+  </ul>
+  <p class="note">참고: 기능 개발 기준(ibigband-feature-dev)의 디자인 항목(크림 #FDFBF7, 금색 포인트)은 11월 디자인 개편 전 내용이라, 이 기획은 프로젝트 지침(CLAUDE.md)의 종이색·주황을 따릅니다. 스킬 문서도 고쳐 두기를 권합니다.</p>
+  <p><a href="https://youtu.be/_SLJxoq8rr0">기다림 | ADVENT (유튜브)</a> · <a href="https://www.youtube.com/@IBIG-band">@IBIG-band 채널</a> · <a href="https://www.ibigband.com">ibigband.com</a></p>
+</section>
+</main>
+<footer>IBIG band · ibigband.com 리뉴얼 기획안 v1 · 2026-11-30 · 내부 기획안</footer>
+<script>{const c=[...document.querySelectorAll('#checks input')],s=document.getElementById('score');if(s){const f=()=>s.textContent=c.filter(x=>x.checked).length+' / '+c.length;c.forEach(x=>x.addEventListener('change',f));f();}}</script>
+</body></html>

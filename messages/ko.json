@@ -100,7 +100,13 @@
     "printTitle": "미주 찬양팀과 교회 인쇄물도 함께 준비하세요",
     "printBody": "주보, 행사 전단, 현수막과 롤업 배너. 배송비 포함 가격에 모든 파일을 사람이 직접 확인합니다. 성탄 초대장은 11월 말까지 주문하시면 넉넉해요.",
     "printButton": "교회 인쇄물 보기",
-    "printNotice": "※ 미국 내 교회·단체 대상이며 미국 안에서만 배송합니다(한국 배송 불가)."
+    "printNotice": "※ 미국 내 교회·단체 대상이며 미국 안에서만 배송합니다(한국 배송 불가).",
+    "praiseNew": "새 찬양",
+    "praiseFromList": "찬양",
+    "praisePlay": "찬양 듣기",
+    "praiseWatchYoutube": "유튜브에서 보기",
+    "praisePrevious": "지난 찬양",
+    "praisePlayAria": "{name} 재생"
   },
   "about": {
     "title": "ibiGband 소개",

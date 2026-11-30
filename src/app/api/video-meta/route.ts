@@ -1,14 +1,35 @@
 import { NextResponse } from 'next/server';
+import { verifyAdmin, isErrorResponse } from '@/lib/api-auth';
+
+// 관리자 영상 등록 화면의 '자동 채우기'용. 관리자만, 유튜브 주소만 받습니다(아무 주소나 대신 열어 주지 않게).
+const YOUTUBE_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be']);
 
 export async function POST(req: Request) {
   try {
+    const auth = await verifyAdmin(req);
+    if (isErrorResponse(auth)) return auth;
+
     const { url } = await req.json();
 
     if (!url) {
       return NextResponse.json({ error: 'URL이 필요합니다.' }, { status: 400 });
     }
 
-    const response = await fetch(url, {
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return NextResponse.json({ error: '주소 형식이 올바르지 않습니다.' }, { status: 400 });
+    }
+    const idMatch = YOUTUBE_HOSTS.has(parsed.hostname)
+      ? (parsed.hostname === 'youtu.be' ? parsed.pathname.slice(1) : parsed.searchParams.get('v') || parsed.pathname.match(/\/(?:shorts|embed|live)\/([^/?]+)/)?.[1] || '')
+      : '';
+    if (!/^[A-Za-z0-9_-]{11}$/.test(idMatch)) {
+      return NextResponse.json({ error: '유튜브 영상 주소만 사용할 수 있습니다.' }, { status: 400 });
+    }
+
+    // 영상 ID로 주소를 새로 만들어 엽니다(받은 주소를 그대로 열지 않음)
+    const response = await fetch(`https://www.youtube.com/watch?v=${idMatch}`, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
         'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7'
