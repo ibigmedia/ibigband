@@ -7,10 +7,10 @@ const SITE_URL = 'https://www.ibigband.com';
 // 추후 Firestore에서 fetch해 확장 가능.
 const STATIC_PATHS = [
   '',
+  '/praise',
   '/about',
   '/contact',
   '/music',
-  '/video',
   '/sheets',
   '/archive',
   '/seekers',

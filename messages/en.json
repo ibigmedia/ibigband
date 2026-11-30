@@ -4,7 +4,7 @@
     "video": "Video",
     "sheets": "Sheets",
     "archive": "Archive",
-    "seekers": "Seekers",
+    "seekers": "Faith Q&A",
     "blog": "Blog",
     "setlist": "Set List",
     "about": "About",
@@ -14,7 +14,10 @@
     "premiumMember": "Premium Member",
     "loginSignup": "Sign in / Sign up",
     "signOut": "Sign out",
-    "language": "Language"
+    "language": "Language",
+    "praise": "Worship",
+    "meditation": "Devotion",
+    "search": "Search"
   },
   "contact": {
     "title": "Contact us",
@@ -80,7 +83,7 @@
     "musicListenAll": "Listen to all",
     "musicPlayAlbum": "Play album",
     "musicEmpty": "No albums yet",
-    "videoTitle": "iBigMedia Visuals",
+    "videoTitle": "IBIG band Videos",
     "videoSubtitle": "Official videos, live worship, tutorials, and more",
     "videoSeeAll": "See all videos",
     "videoEmpty": "No videos yet",
@@ -89,7 +92,7 @@
     "sheetsViewLong": "View sheet",
     "sheetsViewShort": "View",
     "sheetsEmpty": "No sheets yet",
-    "blogTitle": "ibiGband Journal",
+    "blogTitle": "IBIG band Journal",
     "blogSubtitle": "Worship is the confession of life and the completion of art",
     "blogMore": "Read more",
     "blogEmpty": "No journal entries yet",
@@ -106,10 +109,17 @@
     "praisePlay": "Play",
     "praiseWatchYoutube": "Watch on YouTube",
     "praisePrevious": "Earlier songs",
-    "praisePlayAria": "Play {name}"
+    "praisePlayAria": "Play {name}",
+    "toolsEyebrow": "Tools for worship teams",
+    "toolsSetlistTitle": "Smart Setlist",
+    "toolsSetlistBody": "Plan your service order, project lyrics, and share a cue sheet PDF.",
+    "toolsSetlistButton": "Build a setlist",
+    "meditationHeading": "IBIG 33 Devotions",
+    "praiseAllSongs": "All songs",
+    "praiseInstrumental": "Instrumentals for prayer"
   },
   "about": {
-    "title": "About ibiGband",
+    "title": "About IBIG band",
     "lead": "A contemporary worship archive sharing the gospel through art.",
     "missionTitle": "Our Calling",
     "missionBody": "We share the heart of God through worship and music. Born in Korean, our ministry now reaches English-speaking brothers and sisters too.",
@@ -125,10 +135,10 @@
     "contactEmail": "ibigmedia@gmail.com"
   },
   "premium": {
-    "metaTitle": "Premium Membership - ibiGband",
-    "metaDescription": "Unlock unlimited access to all sheet music and audio with ibiGband Premium.",
+    "metaTitle": "Premium Membership - IBIG band",
+    "metaDescription": "Unlock unlimited access to all sheet music and audio with IBIG band Premium.",
     "loading": "Loading...",
-    "title": "iBigBand Premium Membership",
+    "title": "IBIG band Premium Membership",
     "subtitle": "Unlock everything and enjoy unlimited access to our worship archive.",
     "planTitle": "Unlimited Plan",
     "perMonth": "/month",
@@ -140,7 +150,7 @@
   },
   "video": {
     "heroTitle": "Worship You Can See",
-    "heroSubtitle": "Experience deeper grace through iBigBand's official music videos, live worship, tutorials, and more.",
+    "heroSubtitle": "Experience deeper grace through IBIG band's official music videos, live worship, tutorials, and more.",
     "subscribeYoutube": "Subscribe on YouTube",
     "loading": "Loading videos...",
     "relatedCount": "{count} related resources",
@@ -149,7 +159,7 @@
     "empty": "No videos yet. Great content is coming soon.",
     "notFound": "Video not found.",
     "relatedHeading": "💡 Related content & services",
-    "ytCardTitle": "iBigMedia on YouTube",
+    "ytCardTitle": "IBIG band on YouTube",
     "ytCardBody": "Subscribe for more videos!",
     "ytCardButton": "Visit YouTube channel"
   },
@@ -159,7 +169,8 @@
     "notFoundTitle": "Journal Not Found",
     "notFoundBody": "We couldn't find the journal you're looking for.",
     "backToList": "Back to list",
-    "back": "Back"
+    "back": "Back",
+    "shortsHeading": "IBIG 33 Devotions"
   },
   "mypage": {
     "userFallback": "User",
@@ -218,7 +229,7 @@
     "countItems": "{count}"
   },
   "music": {
-    "subtitle": "Warm, lyrical messages from iBigBand. Easily browse by album type or explore global-language worship versions.",
+    "subtitle": "Warm, lyrical messages from IBIG band. Easily browse by album type or explore global-language worship versions.",
     "tabOverview": "Overview",
     "tabAlbum": "Albums",
     "tabEP": "EP",
@@ -254,16 +265,16 @@
     "loginNote": "* Sign-in may be required to download."
   },
   "sheetsMeta": {
-    "metaTitle": "Sheet Music Library | ibiGband",
-    "metaDescription": "iBigBand's high-resolution PDF sheet music and MR tracks in one place. Search easily by title, artist, or mood tags.",
-    "metaOgDescription": "An archive of iBigBand's high-resolution PDF sheet music and MR tracks",
-    "detailNotFound": "Sheet not found | ibiGband",
-    "detailTitle": "{line} | ibiGband Sheet Music",
+    "metaTitle": "Sheet Music Library | IBIG band",
+    "metaDescription": "IBIG band's high-resolution PDF sheet music and MR tracks in one place. Search easily by title, artist, or mood tags.",
+    "metaOgDescription": "An archive of IBIG band's high-resolution PDF sheet music and MR tracks",
+    "detailNotFound": "Sheet not found | IBIG band",
+    "detailTitle": "{line} | IBIG band Sheet Music",
     "detailDescPremium": "{line} · Premium sheet. PDF download is available via membership ($3); reference audio is free to listen.",
-    "detailDescNormal": "{line} · Explore iBigBand's PDF sheet music and reference audio."
+    "detailDescNormal": "{line} · Explore IBIG band's PDF sheet music and reference audio."
   },
   "sheets": {
-    "galleryTitle": "iBigBand Sheet Music",
+    "galleryTitle": "IBIG band Sheet Music",
     "gallerySubtitle": "Find professional sheet music for your next performance. Search by title, artist, mood, or genre.",
     "searchPlaceholder": "Search by song title or artist...",
     "filterAll": "All",
@@ -328,7 +339,7 @@
     "benefit3": "Set list calendar sync",
     "benefit4": "Unlimited AI recommendations & tagging",
     "successTitle": "Payment & upgrade complete!",
-    "successBody": "You can now enjoy all premium benefits.<br></br> Share worship together with ibiGband.",
+    "successBody": "You can now enjoy all premium benefits.<br></br> Share worship together with IBIG band.",
     "confirm": "OK"
   },
   "auth": {
@@ -377,5 +388,22 @@
     "successTitle": "Payment complete!",
     "successBody": "You can now download this sheet freely for <b>{days} days</b>.",
     "successDownload": "Download PDF"
+  },
+  "meditation": {
+    "tabsLabel": "Devotion menu",
+    "journal": "Journal",
+    "seekers": "Faith Q&A"
+  },
+  "praise": {
+    "metaTitle": "Worship | IBIG band",
+    "metaDescription": "New worship videos from IBIG band, instrumentals for prayer, lyrics, and the stories behind new songs.",
+    "eyebrow": "IBIG band Worship",
+    "title": "Worship",
+    "subtitle": "Hear the newest songs first. Tap a song to play it right here.",
+    "subscribe": "Subscribe on YouTube",
+    "lyricsTitle": "Songs & Lyrics",
+    "lyricsSubtitle": "Open a song for its lyrics and video, and read how new songs grew out of Scripture meditation.",
+    "videosTitle": "More videos",
+    "videosSubtitle": "Live worship, lessons, music videos and more."
   }
 }

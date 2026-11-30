@@ -74,7 +74,7 @@ export async function generateCueSheetPdf(
   y -= 28;
 
   // === 부제목 ===
-  const subtitle = `${items.length}곡 · 총 ${totalDuration} · ibiGband 스마트 큐시트`;
+  const subtitle = `${items.length}곡 · 총 ${totalDuration} · IBIG band 스마트 큐시트`;
   page.drawText(subtitle, { x: margin, y: y - 12, font, size: 9, color: gray });
   y -= 30;
 
@@ -204,7 +204,7 @@ export async function generateCueSheetPdf(
   }
   page.drawRectangle({ x: margin, y, width: pageWidth - margin * 2, height: 1, color: rgb(0.9, 0.9, 0.9) });
   y -= 16;
-  page.drawText('ibiGband 스마트 셋리스트에서 생성됨 · ibigband.com', { x: margin, y, font, size: 7, color: gray });
+  page.drawText('IBIG band 스마트 셋리스트에서 생성됨 · ibigband.com', { x: margin, y, font, size: 7, color: gray });
 
   return pdfDoc.save();
 }

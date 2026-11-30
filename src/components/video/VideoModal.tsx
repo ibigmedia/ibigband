@@ -139,7 +139,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
                 <h4 className="font-bold text-[#121110] mb-1">{t('ytCardTitle')}</h4>
                 <p className="text-xs text-t-muted mb-3">{t('ytCardBody')}</p>
                 <a 
-                  href="https://www.youtube.com/@dkdlqlr" 
+                  href="https://www.youtube.com/@IBIG-band" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="bg-red-600 text-white font-bold text-xs px-4 py-2 rounded-full hover:bg-red-700 transition-colors w-full"

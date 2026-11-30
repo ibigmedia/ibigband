@@ -51,7 +51,7 @@ export async function POST(request: Request) {
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
                 <tr>
                   <td style="background-color:#2D2926;border-radius:12px;padding:0;">
-                    <span style="font-size:32px;font-weight:bold;color:#E6C79C;letter-spacing:-0.5px;">ibiGband</span>
+                    <span style="font-size:32px;font-weight:bold;color:#E6C79C;letter-spacing:-0.5px;">IBIG band</span>
                   </td>
                 </tr>
               </table>
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
               <h1 style="color:#2D2926;font-size:22px;font-weight:bold;margin:0 0 8px;">이메일 인증 안내</h1>
               <p style="color:#78716A;font-size:15px;line-height:1.6;margin:0 0 24px;">
                 <strong style="color:#2D2926;">${displayName}</strong>님, 안녕하세요!<br/>
-                ibiGband에 가입해 주셔서 감사합니다.
+                IBIG band에 가입해 주셔서 감사합니다.
               </p>
 
               <p style="color:#78716A;font-size:14px;line-height:1.6;margin:0 0 28px;">
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
                 본 메일을 요청하지 않으셨다면 무시하셔도 됩니다.
               </p>
               <p style="color:#A8A29E;font-size:11px;margin:0;">
-                &copy; ibiGband · Contemporary Warmth Archive for CCM and Artists
+                &copy; IBIG band · Contemporary Warmth Archive for CCM and Artists
               </p>
             </td>
           </tr>
@@ -144,9 +144,9 @@ export async function POST(request: Request) {
 
     // Resend로 이메일 발송
     const data = await resend.emails.send({
-      from: 'ibiGband <hello@ibighome.com>',
+      from: 'IBIG band <hello@ibighome.com>',
       to: email,
-      subject: 'ibiGband 이메일 인증을 완료해 주세요',
+      subject: 'IBIG band 이메일 인증을 완료해 주세요',
       html,
     });
 

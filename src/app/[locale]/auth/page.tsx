@@ -113,7 +113,7 @@ export default function AuthPage() {
                 <path d="M85 80 Q95 80 95 65 L95 35 Q95 20 85 20" fill="none" stroke="white" strokeWidth="8" strokeLinecap="round" />
               </svg>
             </div>
-            <span className="text-2xl font-handwriting font-bold tracking-tight">ibiGband</span>
+            <span className="text-2xl font-handwriting font-bold tracking-tight">IBIG band</span>
           </Link>
           <h1 className="text-2xl font-bold text-[#121110]">
             {mode === 'login' ? t('titleLogin') : t('titleSignup')}

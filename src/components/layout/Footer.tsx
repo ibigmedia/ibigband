@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { ExternalLink, Youtube, Heart } from 'lucide-react';
 import BandMark from '@/components/layout/BandMark';
+import Wordmark from '@/components/layout/Wordmark';
 
 const MINISTRIES = [
   { href: 'https://www.ibigmission.org', name: 'ministryMission', desc: 'ministryMissionDesc' },
@@ -26,7 +27,7 @@ export default function Footer() {
             <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl flex items-center justify-center overflow-hidden">
               <BandMark className="w-8 h-8 md:w-10 md:h-10" />
             </div>
-            <span className="text-2xl md:text-4xl font-wordmark tracking-tight mt-1">ibiGband</span>
+            <Wordmark className="text-[22px] md:text-[28px]" />
           </div>
           <p className="text-[13px] md:text-base leading-relaxed font-normal mb-4 md:mb-0">{t('tagline')}</p>
         </div>
@@ -51,7 +52,7 @@ export default function Footer() {
           <div className="pt-2 md:pt-0 shrink-0">
             <h5 className="text-white text-[12px] md:text-sm font-bold mb-3 md:mb-8 uppercase tracking-tighter md:tracking-[0.2em] whitespace-nowrap">{t('globalHeading')}</h5>
             <div className="flex gap-2 flex-wrap">
-              <a href="https://www.youtube.com/@dkdlqlr" target="_blank" rel="noopener" aria-label="YouTube" className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#E8481C] hover:text-[#121110] transition-all"><Youtube size={16} className="md:w-6 md:h-6" /></a>
+              <a href="https://www.youtube.com/@IBIG-band" target="_blank" rel="noopener" aria-label="YouTube" className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#E8481C] hover:text-[#121110] transition-all"><Youtube size={16} className="md:w-6 md:h-6" /></a>
               <a href="https://www.ibigmission.org/partnership" target="_blank" rel="noopener" aria-label="후원 · Support" className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#E8481C] hover:text-[#121110] transition-all"><Heart size={16} className="md:w-6 md:h-6" /></a>
             </div>
           </div>
@@ -75,7 +76,7 @@ export default function Footer() {
         </ul>
       </nav>
       <div className="max-w-7xl mx-auto mt-8 md:mt-12 pt-6 md:pt-10 border-t border-white/5 flex flex-col-reverse md:flex-row justify-between gap-4 md:gap-6 text-[12px] md:text-xs uppercase tracking-widest font-bold text-center md:text-left">
-        <span className="opacity-70">&copy; {new Date().getFullYear()} ibiGband. {t('builtWith')}</span>
+        <span className="opacity-70">&copy; {new Date().getFullYear()} IBIG band. {t('builtWith')}</span>
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-8 items-center justify-center md:justify-end">
           <span className="text-t-gold">{t('pwa')}</span>
           <span>{t('hq')}</span>

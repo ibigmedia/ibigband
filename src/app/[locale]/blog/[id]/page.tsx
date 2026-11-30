@@ -64,7 +64,8 @@ export default function BlogDetailPage() {
     );
   }
 
-  const displayAuthorName = blog.authorId && blog.authorId.length < 20 && blog.authorId !== 'admin' ? blog.authorId : 'ibiGband';
+  const rawAuthor = blog.authorId && blog.authorId.length < 20 && blog.authorId !== 'admin' ? blog.authorId : 'IBIG band';
+  const displayAuthorName = rawAuthor === 'ibiGband' ? 'IBIG band' : rawAuthor;
 
   return (
     <div className="flex-1 flex flex-col bg-[#F5F2EC]">

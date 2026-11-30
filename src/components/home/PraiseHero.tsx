@@ -23,7 +23,14 @@ function formatDate(iso: string, locale: string) {
   return locale === 'ko' ? `${y}.${m + 1}.${day}` : `${MONTHS_EN[m]} ${day}, ${y}`;
 }
 
-export default function PraiseHero({ videos }: { videos: PraiseVideo[] }) {
+type Props = {
+  videos: PraiseVideo[];
+  /** home: 홈 첫 화면(제목 h1, 지난 찬양 4곡) · page: 찬양 페이지(제목 h2, 노래 찬양 전체 + 연주곡 줄) */
+  variant?: 'home' | 'page';
+};
+
+export default function PraiseHero({ videos, variant = 'home' }: Props) {
+  const isPage = variant === 'page';
   const t = useTranslations('home');
   const locale = useLocale();
   const [current, setCurrent] = useState<PraiseVideo>(videos[0]);
@@ -36,12 +43,14 @@ export default function PraiseHero({ videos }: { videos: PraiseVideo[] }) {
     setPlaying(true);
   };
 
-  // '지난 찬양' 줄은 노래 찬양만 (연주곡은 히어로에만)
-  const others = videos.filter((v) => !v.instrumental && v.videoId !== current.videoId).slice(0, 4);
+  // '지난 찬양' 줄은 노래 찬양만 (연주곡은 히어로에만, 찬양 페이지에서는 따로 한 줄)
+  const others = videos.filter((v) => !v.instrumental && v.videoId !== current.videoId).slice(0, isPage ? 24 : 4);
+  const instrumentals = isPage ? videos.filter((v) => v.instrumental && v.videoId !== current.videoId) : [];
+  const Title = isPage ? 'h2' : 'h1';
   const date = formatDate(current.publishedAt, locale);
 
   return (
-    <section className="pt-20 md:pt-32 pb-10 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto" aria-labelledby="praise-hero-title">
+    <section className={`${isPage ? 'pt-4' : 'pt-20 md:pt-32'} pb-10 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto`} aria-labelledby="praise-hero-title">
       <div className="grid lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-6 md:gap-10 items-center">
         {/* 영상 */}
         <div className="relative w-full aspect-video rounded-ibig overflow-hidden bg-[#121110] border border-[#E0DBD0] shadow-[0_12px_40px_rgba(18,17,16,0.10)]">
@@ -79,9 +88,9 @@ export default function PraiseHero({ videos }: { videos: PraiseVideo[] }) {
             {isLatest ? t('praiseNew') : t('praiseFromList')}
             {date && <span className="font-medium text-t-soft">· {date}</span>}
           </p>
-          <h1 id="praise-hero-title" className="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#121110] break-keep">
+          <Title id="praise-hero-title" className="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#121110] break-keep">
             {current.name}
-          </h1>
+          </Title>
           {current.subtitle && (
             <p className="mt-2 md:mt-3 text-lg md:text-2xl font-bold text-t-muted tracking-tight">{current.subtitle}</p>
           )}
@@ -118,7 +127,8 @@ export default function PraiseHero({ videos }: { videos: PraiseVideo[] }) {
         </div>
       </div>
 
-      {others.length > 0 && <PraiseStrip videos={others} onSelect={play} />}
+      {others.length > 0 && <PraiseStrip videos={others} onSelect={play} title={t(isPage ? 'praiseAllSongs' : 'praisePrevious')} headingAs={isPage ? 'h3' : 'h2'} />}
+      {instrumentals.length > 0 && <PraiseStrip videos={instrumentals} onSelect={play} title={t('praiseInstrumental')} headingAs={isPage ? 'h3' : 'h2'} />}
     </section>
   );
 }

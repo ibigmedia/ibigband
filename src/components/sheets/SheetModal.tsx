@@ -178,7 +178,7 @@ export default function SheetModal({ sheet, onClose, theme = 'dark' }: SheetModa
                             style={{ transform: 'rotate(-8deg)' }}
                             className="text-[#121110] font-black text-xl sm:text-2xl md:text-3xl tracking-[0.3em] whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] select-none"
                           >
-                            ibiGband · PREMIUM
+                            IBIG band · PREMIUM
                           </span>
                         </div>
                         {/* 최하단 페이드 — 배경색으로 부드럽게 마감 */}

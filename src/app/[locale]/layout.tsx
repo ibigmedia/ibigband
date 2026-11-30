@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Nanum_Pen_Script, Noto_Sans_KR } from "next/font/google";
+import { Inter, Noto_Sans_KR } from "next/font/google";
 import Script from "next/script";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -16,12 +16,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const nanumPen = Nanum_Pen_Script({
-  weight: "400",
-  variable: "--font-nanum-pen",
-  preload: false,
-});
-
 const notoKr = Noto_Sans_KR({
   variable: "--font-noto-kr",
   weight: ["400", "500", "700", "800"],
@@ -35,8 +29,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: "ibiGband",
-    description: "Contemporary Warmth Archive for CCM and Artists",
+    title: "IBIG band",
+    description:
+      locale === "en"
+        ? "Worship songs from IBIG band, born from daily Scripture meditation: new songs, audio, sheet music, and tools for worship teams."
+        : "말씀 묵상에서 태어난 IBIG band의 찬양. 새 찬양 영상과 음원, 악보, 찬양팀을 위한 셋리스트 도구를 만나 보세요.",
     metadataBase: new URL("https://www.ibigband.com"),
     alternates: {
       canonical: locale === routing.defaultLocale ? "/" : `/${locale}`,
@@ -97,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </>
         )}
       </head>
-      <body className={`${inter.variable} ${nanumPen.variable} ${notoKr.variable} antialiased font-sans bg-[#F5F2EC] text-[#121110] flex flex-col`}>
+      <body className={`${inter.variable} ${notoKr.variable} antialiased font-sans bg-[#F5F2EC] text-[#121110] flex flex-col`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FH84HDL"

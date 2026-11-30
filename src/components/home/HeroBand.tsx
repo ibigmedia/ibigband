@@ -4,7 +4,7 @@ export default function HeroBand() {
     <svg
       viewBox="0 0 1210 210"
       role="img"
-      aria-label="ibiGband line drawing of seven musicians"
+      aria-label="IBIG band line drawing of seven musicians"
       className="hero-band h-auto w-full text-foreground"
       fill="none"
       stroke="currentColor"

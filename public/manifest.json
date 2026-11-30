@@ -1,7 +1,7 @@
 {
-  "name": "ibigband",
-  "short_name": "ibigband",
-  "description": "Worship archive for CCM and artists",
+  "name": "IBIG band",
+  "short_name": "IBIG band",
+  "description": "Worship songs, sheet music and tools from IBIG band",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F5F2EC",

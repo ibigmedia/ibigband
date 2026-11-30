@@ -5,7 +5,7 @@ import ContactForm from '@/components/contact/ContactForm';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'contact' });
-  return { title: `${t('title')} | ibiGband`, description: t('lead') };
+  return { title: `${t('title')} | IBIG band`, description: t('lead') };
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {

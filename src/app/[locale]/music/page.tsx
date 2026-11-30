@@ -19,7 +19,7 @@ const MOCK_ALBUMS: MusicAlbum[] = [
     tracks: [
       {
         id: "tr-1",
-        title: "Amazing Grace (iBigBand Ver.)",
+        title: "Amazing Grace (IBIG band Ver.)",
         duration: "6:12",
         credits: {
           composer: "John Newton",
@@ -85,7 +85,7 @@ const MOCK_ALBUMS: MusicAlbum[] = [
   {
     id: "al-2",
     type: "Album",
-    title: "The First Album: IBIG BAND",
+    title: "The First Album: IBIG band",
     coverUrl: "https://images.unsplash.com/photo-1621618451859-42b78490a1ca?auto=format&fit=crop&q=80&w=800",
     releaseDate: "2022.05.10",
     description: "아이빅밴드의 첫 번째 정규 앨범. 다양한 장르로 해석된 은혜로운 찬송과 CCM 대작업",

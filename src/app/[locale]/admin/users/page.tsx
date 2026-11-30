@@ -124,13 +124,13 @@ export default function UsersManagementPage() {
           html: `
             <div style="font-family:-apple-system,sans-serif;max-width:520px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e5e2dd;">
               <div style="background:#121110;padding:24px 32px;text-align:center;">
-                <span style="font-size:24px;font-weight:bold;color:#E8481C;">ibiGband</span>
+                <span style="font-size:24px;font-weight:bold;color:#E8481C;">IBIG band</span>
               </div>
               <div style="padding:32px;">
                 <p style="color:#121110;font-size:15px;line-height:1.7;margin:0;">${emailBody.replace(/\n/g, '<br/>')}</p>
               </div>
               <div style="padding:16px 32px;background:#f5f4f0;text-align:center;border-top:1px solid #e5e2dd;">
-                <p style="color:#78716A;font-size:11px;margin:0;">&copy; ibiGband · Contemporary Warmth Archive</p>
+                <p style="color:#78716A;font-size:11px;margin:0;">&copy; IBIG band · Contemporary Warmth Archive</p>
               </div>
             </div>`,
         }),
@@ -606,7 +606,7 @@ export default function UsersManagementPage() {
               </div>
               <div className="flex items-center gap-3 pt-2">
                 <div className="flex-1 text-xs text-t-muted">
-                  발신: hello@ibighome.com · ibiGband 브랜딩 적용
+                  발신: hello@ibighome.com · IBIG band 브랜딩 적용
                 </div>
                 <button onClick={() => setEmailModal(null)} className="px-4 py-2.5 text-t-muted hover:text-[#B3350F] text-sm font-bold">취소</button>
                 <button onClick={handleSendEmail} disabled={emailSending || !emailSubject.trim() || !emailBody.trim()}

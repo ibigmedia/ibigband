@@ -7,6 +7,8 @@ import { FileText, ArrowRight, BookOpen } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import MeditationTabs from '@/components/layout/MeditationTabs';
+import Shorts33 from '@/components/embed/Shorts33';
 
 export default function BlogPage() {
   const router = useRouter();
@@ -43,10 +45,16 @@ export default function BlogPage() {
     <div className="flex-1 flex flex-col bg-[#F5F2EC]">
       {/* Header Section */}
       <section className="pt-16 pb-8 px-6 text-center border-b border-[#78716A]/10 bg-white">
-        <h1 className="text-4xl md:text-6xl font-handwriting mb-4 text-t-gold">ibiGband Journal</h1>
+        <h1 className="text-4xl md:text-6xl font-handwriting mb-4 text-t-gold">IBIG band Journal</h1>
         <p className="text-t-muted text-lg font-normal italic max-w-2xl mx-auto">
           {t('subtitle')}
         </p>
+        <MeditationTabs className="mt-8" />
+      </section>
+
+      {/* 아이빅 33 묵상 쇼츠 (3s3k.org에서 자동으로, 자료 없으면 안 보임) */}
+      <section className="pt-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <Shorts33 point="#121110" ink="#121110" muted="#78716A" paper="#F5F2EC" tint="#ECE7DC" line="#E0DBD0" font="var(--font-handwriting)" kicker="IBIG 묵상 삼시세끼" heading={t('shortsHeading')} plain />
       </section>
 
       {/* Blog List Section */}

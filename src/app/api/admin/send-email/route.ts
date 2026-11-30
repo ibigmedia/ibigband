@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     const { to, subject, html, attachments } = await request.json();
 
     const emailOptions: any = {
-      from: 'IBIG Band <hello@ibighome.com>',
+      from: 'IBIG band <hello@ibighome.com>',
       to,
       subject,
       html,

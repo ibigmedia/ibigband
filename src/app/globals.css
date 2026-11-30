@@ -69,7 +69,6 @@ body {
 }
 h1, h2, h3 { text-wrap: balance; }
 /* 로고 글자는 손글씨 유지 */
-.font-wordmark { font-family: var(--font-nanum-pen), cursive; font-weight: 700; }
 :focus-visible { outline: 3px solid #E8481C; outline-offset: 3px; }
 ::selection { background: #F8D9CC; color: #121110; }
 

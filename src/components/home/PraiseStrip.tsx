@@ -6,12 +6,13 @@ import type { PraiseVideo } from '@/types/praise';
 import PraiseThumb from './PraiseThumb';
 
 // 히어로 아래 '지난 찬양' 줄. 누르면 히어로 자리에서 그 곡이 재생됩니다. 폰에서는 옆으로 밀어서 봅니다.
-export default function PraiseStrip({ videos, onSelect }: { videos: PraiseVideo[]; onSelect: (v: PraiseVideo) => void }) {
+export default function PraiseStrip({ videos, onSelect, title, headingAs = 'h2' }: { videos: PraiseVideo[]; onSelect: (v: PraiseVideo) => void; title: string; headingAs?: 'h2' | 'h3' }) {
   const t = useTranslations('home');
+  const Heading = headingAs;
   return (
     <div className="mt-10 md:mt-14">
-      <h2 className="text-base md:text-lg font-extrabold text-[#121110] mb-3 md:mb-4">{t('praisePrevious')}</h2>
-      <ul className="flex md:grid md:grid-cols-4 gap-3 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2">
+      <Heading className="text-base md:text-lg font-extrabold text-[#121110] mb-3 md:mb-4">{title}</Heading>
+      <ul className="flex md:grid md:grid-cols-4 gap-3 md:gap-5 md:gap-y-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-2">
         {videos.map((v) => (
           <li key={v.videoId} className="snap-start shrink-0 w-[68%] sm:w-[42%] md:w-auto">
             <button

@@ -164,7 +164,7 @@ export default function SetListPage() {
   if (loading || !isMounted) return <div className="min-h-screen bg-[#F5F2EC] flex items-center justify-center font-bold text-xl text-[#121110]">Loading...</div>;
   if (!user) return (
     <div className="min-h-screen bg-[#F5F2EC] flex flex-col items-center justify-center p-6 text-center">
-      <h1 className="text-2xl font-handwriting text-t-gold mb-6">ibiGband</h1>
+      <h1 className="text-2xl font-handwriting text-t-gold mb-6">IBIG band</h1>
       <h2 className="text-2xl font-bold text-[#121110] mb-4">밴드 멤버 전용 페이지입니다</h2>
       <p className="text-t-muted mb-8 max-w-md">로그인 후 셋리스트, 악보, 미디어를 관리할 수 있습니다.</p>
       <a href="/auth" className="bg-[#FFFDF9] text-[#121110] px-8 py-4 rounded-full font-bold hover:bg-[#ECE7DC] transition-colors">로그인 / 회원가입</a>
@@ -175,7 +175,7 @@ export default function SetListPage() {
   const userGrade = userData?.grade || (userData?.role === 'admin' ? 'admin' : 'basic');
   if (userGrade === 'basic') return (
     <div className="min-h-screen bg-[#F5F2EC] flex flex-col items-center justify-center p-6 text-center">
-      <h1 className="text-2xl font-handwriting text-t-gold mb-6">ibiGband</h1>
+      <h1 className="text-2xl font-handwriting text-t-gold mb-6">IBIG band</h1>
       <h2 className="text-2xl font-bold text-[#121110] mb-4">밴드 멤버 전용 페이지입니다</h2>
       <p className="text-t-muted mb-4 max-w-md">셋리스트 기능은 <strong className="text-[#121110]">밴드멤버</strong> 등급 이상부터 이용 가능합니다.</p>
       <p className="text-t-muted text-sm max-w-md">관리자에게 등급 변경을 요청해 주세요.</p>
@@ -506,7 +506,7 @@ export default function SetListPage() {
         </table>`;
     }
 
-    html += `<p style="color:#78716A;font-size:11px;margin-top:24px">Sent from <strong>ibiGband Smart Setlist</strong></p></div>`;
+    html += `<p style="color:#78716A;font-size:11px;margin-top:24px">Sent from <strong>IBIG band Smart Setlist</strong></p></div>`;
 
     // Build attachments - upload to Storage to avoid body size limits
     const attachments: { filename: string; path: string }[] = [];
@@ -540,7 +540,7 @@ export default function SetListPage() {
     const res = await fetch('/api/admin/send-email', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
-      body: JSON.stringify({ to: params.to, subject: `[ibiGband] ${setlistTitle}`, html, attachments }),
+      body: JSON.stringify({ to: params.to, subject: `[IBIG band] ${setlistTitle}`, html, attachments }),
     });
     if (!res.ok) {
       let errMsg = '전송 실패';
@@ -676,14 +676,14 @@ export default function SetListPage() {
        <td style="padding:8px;color:#78716A">${s.location ? '📍 ' + s.location : ''}</td></tr>`
     ).join('');
     const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
-      <h2 style="border-bottom:2px solid #E8481C;padding-bottom:8px">📅 ibiGband 일정 안내</h2>
+      <h2 style="border-bottom:2px solid #E8481C;padding-bottom:8px">📅 IBIG band 일정 안내</h2>
       <table style="width:100%;border-collapse:collapse">${rows}</table>
-      <p style="color:#78716A;font-size:11px;margin-top:20px">ibiGband Smart Setlist</p></div>`;
+      <p style="color:#78716A;font-size:11px;margin-top:20px">IBIG band Smart Setlist</p></div>`;
     try {
       await fetch('/api/admin/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` },
-        body: JSON.stringify({ to: email.split(',').map((e: string) => e.trim()), subject: '[ibiGband] 일정 안내', html }),
+        body: JSON.stringify({ to: email.split(',').map((e: string) => e.trim()), subject: '[IBIG band] 일정 안내', html }),
       });
       alert('일정 이메일 전송 완료!');
     } catch { alert('전송 실패'); }

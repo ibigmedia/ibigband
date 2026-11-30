@@ -26,7 +26,7 @@ export function AdminSideNav() {
   return (
     <aside className="w-64 bg-[#ECE7DC] p-6 hidden lg:block border-r border-[#E0DBD0]">
       <h2 className="text-xl font-handwriting text-t-copper mb-10 leading-relaxed">
-        ibiGband<br />Admin Space
+        IBIG band<br />Admin Space
       </h2>
       <nav className="space-y-2">
         {navItems.map((item) => {

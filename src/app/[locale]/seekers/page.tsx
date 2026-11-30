@@ -7,6 +7,7 @@ import DOMPurify from 'isomorphic-dompurify';
 import { db } from '@/lib/firebase/config';
 import { collection, query, orderBy, getDocs, doc, getDoc } from 'firebase/firestore';
 import { useTranslations } from 'next-intl';
+import MeditationTabs from '@/components/layout/MeditationTabs';
 
 // label은 메시지 키로만 두고, 렌더 시 t()로 현지화한다.
 const CATEGORIES = [
@@ -185,6 +186,8 @@ export default function SeekersPage() {
       </div>
 
       {/* Q&A List */}
+      <MeditationTabs className="px-5 mb-10 md:mb-14" />
+
       <section className="max-w-[1100px] mx-auto px-5 md:px-10 pb-[4rem] md:pb-[6rem]">
         {CATEGORIES.filter(c => c.id !== 'all').map(cat => {
           if (!categoriesWithItems.has(cat.id)) return null;
