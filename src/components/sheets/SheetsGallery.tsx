@@ -13,6 +13,7 @@ import FavoriteButton from '@/components/sheets/FavoriteButton';
 import { useAuth } from '@/lib/firebase/auth';
 import { getFavoriteSheetIds } from '@/lib/firebase/favorites';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 interface SheetsGalleryProps {
   /** URL 진입 시 자동으로 열려야 할 sheet 문서 id (예: /sheets/[id]) */
@@ -285,9 +286,13 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
                 <div className="aspect-[4/5] relative bg-[#F5F2EC] overflow-hidden m-4 rounded-xl border border-[#E0DBD0] flex items-center justify-center">
                   {sheet.thumbnailUrl ? (
                     <>
-                      <img
+                      {/* 원본(약 2500px)을 카드 크기로 줄여 받음 — 선명하고 가볍게 */}
+                      <Image
                         src={sheet.thumbnailUrl}
                         alt={sheet.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        quality={80}
                         draggable={false}
                         onContextMenu={(e) => e.preventDefault()}
                         onDragStart={(e) => e.preventDefault()}
@@ -297,7 +302,7 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
                           WebkitUserDrag: 'none',
                           WebkitTouchCallout: 'none',
                         } as React.CSSProperties}
-                        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
                       />
                       {sheet.isPremiumOnly && !user && (
                         <div

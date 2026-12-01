@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 import { Music, PlayCircle, FileText, Download, X, Lock, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useMusicStore } from '@/store/useMusicStore';
@@ -146,9 +147,14 @@ export default function SheetModal({ sheet, onClose, theme = 'dark' }: SheetModa
 
                 {sheet.thumbnailUrl && (
                   <div className={`relative rounded-2xl overflow-hidden border ${t.borderColor} ${t.previewBg} shadow-lg`}>
-                    <img
+                    {/* 원본(약 2500px)을 화면 폭에 맞게 줄여 받음 (악보를 읽을 수 있는 크기는 유지) */}
+                    <Image
                       src={sheet.thumbnailUrl}
                       alt={sheet.title}
+                      width={1240}
+                      height={1754}
+                      sizes="(max-width: 1024px) 100vw, 640px"
+                      quality={85}
                       draggable={false}
                       onContextMenu={(e) => e.preventDefault()}
                       onDragStart={(e) => e.preventDefault()}
@@ -158,7 +164,7 @@ export default function SheetModal({ sheet, onClose, theme = 'dark' }: SheetModa
                         WebkitUserDrag: 'none',
                         WebkitTouchCallout: 'none',
                       } as React.CSSProperties}
-                      className="block w-full max-h-[45vh] lg:max-h-[78vh] object-contain bg-white"
+                      className="block w-full h-auto max-h-[45vh] lg:max-h-[78vh] object-contain bg-white"
                     />
                     {isPreviewLocked && (
                       <>
