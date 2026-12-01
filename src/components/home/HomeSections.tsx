@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
-import { Music, FileText, List, ArrowRight, Play, PlayCircle, Heart, BookOpen } from 'lucide-react';
+import { Music, FileText, List, ArrowRight, Play, PlayCircle, BookOpen } from 'lucide-react';
 import { useRouter, Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -209,24 +209,54 @@ export default function HomeSections({ showIntro }: { showIntro: boolean }) {
         
         <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6 lg:gap-8">
             {latestSheets.map((sheet) => (
-              <div key={sheet.id} className="bg-white p-4 md:p-8 rounded-2xl md:rounded-ibig shadow-sm border border-[#78716A]/5 group hover:shadow-md transition-all relative flex flex-col cursor-pointer" onClick={() => setPreviewSheet(sheet)}>
-                <div className="absolute top-0 right-0 p-3 md:p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                  <Music className="w-12 h-12 md:w-20 md:h-20 text-t-gold" />
-                </div>
-                <div className="flex justify-between items-start mb-3 md:mb-6 relative z-10 w-full">
-                  {sheet.isPremiumOnly ? (
-                     <div className="px-2 py-0.5 md:px-3 md:py-1 bg-[#E8481C]/20 rounded-full text-[12px] md:text-[12px] font-bold text-[#121110] tracking-wider shrink-0">PREMIUM</div>
+              <div key={sheet.id} className="bg-white p-3 md:p-4 rounded-2xl md:rounded-ibig shadow-sm border border-[#78716A]/5 group hover:shadow-md transition-all relative flex flex-col cursor-pointer" onClick={() => setPreviewSheet(sheet)}>
+                {/* 악보 첫 장 미리보기 — 게스트에게는 프리미엄 악보 아래쪽을 흐리게 (악보 페이지와 같은 규칙) */}
+                <div className="relative aspect-[4/5] mb-3 md:mb-4 rounded-xl overflow-hidden bg-[#F5F2EC] border border-[#E0DBD0]">
+                  {sheet.thumbnailUrl ? (
+                    <>
+                      {/* 원본(약 2500px)을 카드 크기로 줄여 받음 — 선명하고 가볍게 */}
+                      <Image
+                        src={sheet.thumbnailUrl}
+                        alt={t('sheetsPreviewAlt', { title: sheet.title })}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 20vw"
+                        quality={80}
+                        draggable={false}
+                        onContextMenu={(e) => e.preventDefault()}
+                        className="object-cover object-top select-none transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      {sheet.isPremiumOnly && !user && (
+                        <div
+                          className="absolute inset-0 pointer-events-none"
+                          style={{
+                            backdropFilter: 'blur(5px)',
+                            WebkitBackdropFilter: 'blur(5px)',
+                            maskImage: 'linear-gradient(to bottom, transparent 45%, black 82%)',
+                            WebkitMaskImage: 'linear-gradient(to bottom, transparent 45%, black 82%)',
+                          } as React.CSSProperties}
+                        />
+                      )}
+                    </>
                   ) : (
-                     <div className="px-2 py-0.5 md:px-3 md:py-1 bg-[#121110]/10 rounded-full text-[12px] md:text-[12px] font-bold text-[#121110] tracking-wider shrink-0">FREE</div>
+                    <div className="absolute inset-0 flex items-center justify-center text-t-soft" aria-hidden="true">
+                      <Music className="w-10 h-10 md:w-14 md:h-14" />
+                    </div>
                   )}
-                  {sheet.youtubeId ? (
-                     <PlayCircle className="w-4 h-4 md:w-[18px] md:h-[18px] text-t-gold shrink-0" />
-                  ) : (
-                     <Heart className="w-4 h-4 md:w-[18px] md:h-[18px] text-t-muted hover:text-red-400 shrink-0" />
-                  )}
+                  <div className="absolute top-2 left-2 right-2 flex justify-between items-start">
+                    {sheet.isPremiumOnly ? (
+                      <span className="px-2 py-0.5 md:px-2.5 md:py-1 bg-[#E8481C] rounded-full text-[12px] font-bold text-[#121110] tracking-wider shadow-sm">PREMIUM</span>
+                    ) : (
+                      <span className="px-2 py-0.5 md:px-2.5 md:py-1 bg-[#FFFDF9] border border-[#E0DBD0] rounded-full text-[12px] font-bold text-[#121110] tracking-wider shadow-sm">FREE</span>
+                    )}
+                    {sheet.youtubeId && (
+                      <span className="w-7 h-7 rounded-full bg-[#FFFDF9] border border-[#E0DBD0] flex items-center justify-center shadow-sm" aria-hidden="true">
+                        <PlayCircle className="w-4 h-4 text-[#B3350F]" />
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <h4 className="text-[15px] md:text-xl font-handwriting mb-1 md:mb-2 text-[#121110] line-clamp-1 truncate relative z-10">{sheet.title}</h4>
-                <p className="text-[12px] md:text-xs text-t-muted mb-4 md:mb-8 font-normal italic truncate relative z-10 w-full">{sheet.artist || 'IBIG band'} | {sheet.key ? `${sheet.key} Key` : 'N/A'}</p>
+                <p className="text-[12px] md:text-xs text-t-muted mb-3 md:mb-4 font-normal italic truncate relative z-10 w-full">{sheet.artist || 'IBIG band'} | {sheet.key ? `${sheet.key} Key` : 'N/A'}</p>
                 <div className="flex gap-2 mt-auto relative z-10">
                   <button 
                     onClick={(e) => {

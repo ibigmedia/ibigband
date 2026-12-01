@@ -78,8 +78,8 @@
     "heroSubtitle": "Discover premium high-quality sheet music and inspiring artist journals. Carefully crafted content, ready to meet you wherever you are.",
     "heroCtaSheets": "Sheet Library",
     "heroCtaSetlist": "Smart Set List",
-    "musicTitle": "New Releases",
-    "musicSubtitle": "Listen to our most recent albums and singles",
+    "musicTitle": "New Music",
+    "musicSubtitle": "Listen to our most recently released songs",
     "musicListenAll": "Listen to all",
     "musicPlayAlbum": "Play album",
     "musicEmpty": "No albums yet",
@@ -117,7 +117,8 @@
     "meditationHeading": "IBIG 33 Devotions",
     "praiseAllSongs": "All songs",
     "praiseInstrumental": "Instrumentals for prayer",
-    "praiseDetail": "Lyrics, audio & sheet music"
+    "praiseDetail": "Lyrics, audio & sheet music",
+    "sheetsPreviewAlt": "Sheet music preview: {title}"
   },
   "about": {
     "title": "About IBIG band",

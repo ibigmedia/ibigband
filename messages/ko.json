@@ -78,8 +78,8 @@
     "heroSubtitle": "고퀄리티 프리미엄 악보와 영감을 주는 아티스트 저널을 만나보세요. 언제 어디서든 가장 섬세하게 준비된 컨텐츠에 접속할 수 있습니다.",
     "heroCtaSheets": "악보 라이브러리",
     "heroCtaSetlist": "스마트 셋리스트",
-    "musicTitle": "새로운 음반",
-    "musicSubtitle": "가장 최근에 발매된 음반들을 들어보세요",
+    "musicTitle": "새로운 음원",
+    "musicSubtitle": "가장 최근에 발표한 음원들을 들어보세요",
     "musicListenAll": "전체 듣기",
     "musicPlayAlbum": "앨범 듣기",
     "musicEmpty": "아직 등록된 음반이 없습니다",
@@ -117,7 +117,8 @@
     "meditationHeading": "아이빅 33 묵상",
     "praiseAllSongs": "모든 찬양",
     "praiseInstrumental": "기도할 때 듣는 연주",
-    "praiseDetail": "가사 · 음원 · 악보 보기"
+    "praiseDetail": "가사 · 음원 · 악보 보기",
+    "sheetsPreviewAlt": "{title} 악보 미리보기"
   },
   "about": {
     "title": "IBIG band 소개",
