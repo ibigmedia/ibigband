@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 type Props = {
   point?: string; ink?: string; muted?: string; paper?: string; tint?: string; line?: string;
   font?: string; heading?: string; kicker?: string; count?: number; plain?: boolean; className?: string;
+  /** 사이트에서 직접 틀 영상 목록 주소({ map: { 영상ID: mp4 주소 } }). 있으면 유튜브 플레이어 대신 이 사이트의 플레이어로 틂 */
+  media?: string;
 };
 
 export default function Shorts33({ count = 5, plain, className, ...rest }: Props) {

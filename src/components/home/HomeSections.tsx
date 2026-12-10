@@ -298,7 +298,7 @@ export default function HomeSections({ showIntro }: { showIntro: boolean }) {
 
       {/* 묵상: 아이빅 33 묵상 쇼츠 (3s3k.org에서 자동으로) */}
       <section className="pt-8 md:pt-16 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto border-t border-[#78716A]/10">
-        <Shorts33 point="#121110" ink="#121110" muted="#78716A" paper="#F5F2EC" tint="#ECE7DC" line="#E0DBD0" font="var(--font-handwriting)" kicker="IBIG 묵상 삼시세끼" heading={t('meditationHeading')} plain />
+        <Shorts33 point="#121110" ink="#121110" muted="#78716A" paper="#F5F2EC" tint="#ECE7DC" line="#E0DBD0" font="var(--font-handwriting)" kicker="IBIG 묵상 삼시세끼" heading={t('meditationHeading')} media="/api/shorts33-media" plain />
       </section>
 
       {/* 묵상: 저널 */}
