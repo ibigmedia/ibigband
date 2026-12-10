@@ -108,9 +108,30 @@ async function fetchPlaylist({ id: playlistId, instrumental }: PraisePlaylist): 
   }
 }
 
-/** 여러 재생목록을 합쳐 같은 곡은 한 번만(노래 찬양 쪽을 우선), 최근 공개한 곡부터 */
+// 채널 '본편 업로드' 목록(쇼츠 제외, 최근 15편). 재생목록에 넣는 것을 잊어도 새 찬양이 바로 사이트에 오르게 합니다.
+// 묵상·신앙 Q&A 같은 다른 본편은 빼고, 제목 끝 칸이 찬양·워십·리메이크인 영상만 씁니다.
+// 예: "내가 죽어 | IF I DIE | 이사야 53:5 | 찬양", "토기장이 | THE POTTER | 이사야 64:8 | 어쿠스틱 워십"
+const IBIG_CHANNEL_ID = 'UC6XS0YiwUkDLWfVxClMSNwQ';
+const PRAISE_KIND_RE = /(찬양|워십|리메이크|worship|hymn|ccm)/i;
+const NOT_PRAISE_RE = /(묵상|q\s*&\s*a|devotional)/i;
+
+export function isPraiseUpload(title: string): boolean {
+  const parts = title.normalize('NFC').split('|').map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 3 || /#shorts/i.test(title)) return false;
+  const kind = parts[parts.length - 1];
+  return PRAISE_KIND_RE.test(kind) && !NOT_PRAISE_RE.test(kind);
+}
+
+async function fetchChannelUploads(): Promise<PraiseVideo[]> {
+  const channelId = (process.env.YOUTUBE_PRAISE_CHANNEL_ID || IBIG_CHANNEL_ID).trim();
+  if (!/^UC[A-Za-z0-9_-]{22}$/.test(channelId)) return [];
+  const videos = await fetchPlaylist({ id: `UULF${channelId.slice(2)}`, instrumental: false });
+  return videos.filter((v) => isPraiseUpload(v.title));
+}
+
+/** 여러 재생목록과 채널 본편 업로드를 합쳐 같은 곡은 한 번만(재생목록 쪽을 우선), 최근 공개한 곡부터 */
 async function fetchFeed(playlists: PraisePlaylist[]): Promise<PraiseVideo[]> {
-  const lists = await Promise.all(playlists.map(fetchPlaylist));
+  const lists = await Promise.all([...playlists.map(fetchPlaylist), fetchChannelUploads()]);
   const byId = new Map<string, PraiseVideo>();
   for (const v of lists.flat()) if (!byId.has(v.videoId)) byId.set(v.videoId, v);
   return [...byId.values()].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -161,7 +182,6 @@ export async function getPraiseFeedWithSettings() {
 /** 홈에 보일 찬양 목록: 숨긴 곡 빼고, 고정한 곡을 맨 앞에. 첫 곡이 히어로. */
 export async function getPraiseVideos(): Promise<PraiseVideo[]> {
   const playlists = getPraisePlaylists();
-  if (playlists.length === 0) return [];
   const [videos, settings] = await Promise.all([fetchFeed(playlists), cachedSettings()]);
   const hidden = new Set(settings.hiddenVideoIds);
   const visible = videos.filter((v) => !hidden.has(v.videoId));

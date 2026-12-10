@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Play, Globe2, ChevronRight, Music, ArrowRight } from 'lucide-react';
+import { Play, Globe2, ChevronRight, Music } from 'lucide-react';
 import Image from 'next/image';
 
 import { MusicAlbum } from '@/types/music';
 import { useMusicStore } from '@/store/useMusicStore';
+import SongList from './SongList';
 import { useTranslations } from 'next-intl';
 
 
@@ -15,7 +16,7 @@ type ViewTab = 'overview' | 'Album' | 'EP' | 'Single' | 'global';
 // 전역 스토어가 비어 있으면 이 목록으로 채워, 전역 플레이어가 같은 자료를 다시 읽지 않게 합니다.
 export default function MusicLibrary({ initialAlbums }: { initialAlbums: MusicAlbum[] }) {
   const t = useTranslations('music');
-  const { albums: storeAlbums, selectedAlbum, openAlbumModal, setAlbums } = useMusicStore();
+  const { albums: storeAlbums, selectedAlbum, openAlbumModal, setAlbums, playQueue } = useMusicStore();
   const albums = storeAlbums.length > 0 ? storeAlbums : initialAlbums;
 
   useEffect(() => {
@@ -52,82 +53,69 @@ export default function MusicLibrary({ initialAlbums }: { initialAlbums: MusicAl
      );
   };
 
-  const renderAlbumCard = (album: MusicAlbum, defaultLang?: 'ko'|'en'|'es') => (
-    <div 
-      key={album.id} 
-      className="group flex flex-col transition-transform duration-300 hover:-translate-y-2 h-full"
+  // 앨범 카드: 카드 어디를 눌러도 앨범 창이 열리고, 표지 위 재생 버튼은 창을 열지 않고 바로 앨범을 처음부터 재생
+  const renderAlbumCard = (album: MusicAlbum, defaultLang?: 'ko'|'en'|'es') => {
+    const name = album.type === 'Single' && album.tracks?.[0]
+      ? ((album.tracks[0].versions || []).find((v: {lang: string, title: string}) => v.lang === 'ko')?.title || album.tracks[0].title)
+      : album.title;
+    return (
+    <div
+      key={album.id}
+      role="button"
+      tabIndex={0}
+      onClick={() => openAlbumModal(album, defaultLang)}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAlbumModal(album, defaultLang); } }}
+      aria-label={`${t('listenAlbum')}: ${name}`}
+      className="group flex flex-col h-full cursor-pointer rounded-[18px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B3350F]/40"
     >
-      <div 
-        onClick={() => openAlbumModal(album, defaultLang)}
-        className="cursor-pointer w-full aspect-square rounded-[18px] overflow-hidden mb-4 relative shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-white border border-[#E0DBD0]"
-      >
+      <div className="w-full aspect-square rounded-[14px] overflow-hidden mb-3 relative shadow-[0_8px_30px_rgb(0,0,0,0.06)] bg-white border border-[#E0DBD0]">
         <Image 
           src={album.coverUrl} 
           alt={album.title} 
           fill 
-          className="object-cover transition-transform duration-700 group-hover:scale-110" 
+          className="object-cover transition-transform duration-700 group-hover:scale-105" 
           sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw" 
         />
-        <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center items-center backdrop-blur-sm">
-           <div className="w-14 h-14 rounded-full bg-white/90 text-t-copper flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300 delay-100 shadow-[0_8px_20px_rgba(0,0,0,0.1)]">
-              <Play className="w-6 h-6 fill-current ml-1" />
-           </div>
-        </div>
-        <div className="absolute top-3 left-3 flex flex-col gap-1 items-start">
-           <span className="text-[12px] md:text-xs font-bold uppercase tracking-widest bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full text-[#121110] shadow-sm">
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); playQueue(album.tracks, 0, defaultLang ? { lang: defaultLang } : undefined); }}
+          aria-label={`${t('playAlbum')}: ${name}`}
+          className="absolute right-2.5 bottom-2.5 w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#B3350F] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.25)] opacity-100 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 focus-visible:opacity-100 transition-all duration-300"
+        >
+          <Play className="w-5 h-5 fill-current ml-0.5" />
+        </button>
+        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start">
+           <span className="text-[12px] font-bold uppercase tracking-widest bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[#121110] shadow-sm">
               {album.type}
            </span>
            {album.tracks.some(tr => tr.versions.length > 1) && (
-              <span className="text-[12px] md:text-[12px] font-bold uppercase tracking-widest bg-[#B3350F]/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white shadow-sm flex items-center gap-1">
+              <span className="text-[12px] font-bold uppercase tracking-widest bg-[#B3350F]/90 backdrop-blur-md px-2.5 py-1 rounded-full text-white shadow-sm flex items-center gap-1">
                  <Globe2 className="w-3 h-3" /> Global
               </span>
            )}
         </div>
-        {album.type === 'Single' && (
-            <div className="absolute bottom-3 left-3 right-3 flex justify-start">
-               <span className="bg-black/40 backdrop-blur-md text-white/80 text-[12px] md:text-xs font-medium px-2 py-1 rounded max-w-full truncate shadow-sm">
-                  {album.title}
-               </span>
-            </div>
-         )}
       </div>
-      <h3 className="font-bold text-base md:text-lg text-[#121110] leading-tight mb-1 shrink-0 group-hover:text-t-copper transition-colors line-clamp-1">
-         {album.type === 'Single' && album.tracks?.[0] ? ((album.tracks[0].versions || []).find((v: {lang: string, title: string}) => v.lang === 'ko')?.title || album.tracks[0].title) : album.title}
+      <h3 className="font-bold text-[15px] md:text-base text-[#121110] leading-tight mb-1 group-hover:text-t-copper transition-colors line-clamp-1">
+         {name}
       </h3>
-      
-      <p className="text-[#2A2826] text-[15px] md:text-base leading-relaxed line-clamp-2 md:line-clamp-3 mb-4 flex-1">
-        {album.description}
+      <p className="text-t-muted text-[13px] md:text-sm leading-snug line-clamp-2">
+        {album.type === 'Single' ? 'IBIG band' : `${album.tracks.length}${t('trackUnit')}`}{album.description ? ` · ${album.description}` : ''}
       </p>
-
-      <button 
-        onClick={(e) => {
-          e.stopPropagation();
-          openAlbumModal(album, defaultLang);
-        }}
-        className="mt-auto self-start bg-transparent hover:bg-[#121110]/5 border border-[#78716A]/15 text-t-muted text-[13px] font-medium uppercase px-3 py-1.5 rounded-full transition-colors flex items-center gap-1"
-      >
-        {t('listenAlbum')} <ArrowRight className="w-3 h-3" />
-      </button>
     </div>
-  );
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-[#121110] font-sans">
       
       {/* MAIN LAYOUT */}
-      <main className="max-w-[1400px] mx-auto px-4 lg:px-8 pb-32 pt-12 md:pt-16 flex flex-col gap-12 lg:gap-16">
+      <main className="max-w-[1400px] mx-auto px-4 lg:px-8 pb-36 pt-8 md:pt-12 flex flex-col gap-10 lg:gap-14">
         
-        {/* Header & Tabs */}
-        <header className="flex flex-col gap-8">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#121110] mb-4 font-serif">
-              Music<span className="text-t-copper">.</span>
-            </h1>
-            <p className="text-t-muted leading-relaxed text-sm md:text-base font-medium">
-               {t('subtitle')}
-            </p>
-          </div>
+        {/* 곡 찾기 · 전체 듣기 · 최신 곡 목록 */}
+        <SongList albums={albums} />
 
+        {/* 음반 */}
+        <header className="flex flex-col gap-4">
           <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-2 snap-x border-b border-[#E0DBD0]">
             {([
                { id: 'overview', label: t('tabOverview') },

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Play, Pause, X, Globe2, ChevronRight, Users, Mic2, Disc, Languages, SkipBack, SkipForward, FileText } from 'lucide-react';
+import { Play, Pause, X, Languages, SkipBack, SkipForward, FileText, Shuffle, Repeat, Repeat1 } from 'lucide-react';
 import { useMusicStore } from '@/store/useMusicStore';
 import { Track, MusicAlbum } from '@/types/music';
 import { getCollectionDocs } from '@/lib/firebase/firestore';
@@ -32,14 +32,24 @@ export default function GlobalMusicPlayer() {
     lyricsScale,
     setIsPlaying,
     setProgress,
-    setActiveTrack,
     setActiveLang,
     setLyricsScale,
     openAlbumModal,
     closeAlbumModal,
     stopPlayback,
-    setAlbums
+    setAlbums,
+    queue,
+    queueIndex,
+    repeat,
+    shuffle,
+    setRepeat,
+    toggleShuffle,
+    playQueue,
+    playNext,
+    playPrev,
+    handleEnded,
   } = useMusicStore();
+  const [time, setTime] = useState({ cur: 0, dur: 0 });
 
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -67,7 +77,7 @@ export default function GlobalMusicPlayer() {
   useEffect(() => {
     if (audioRef.current && currentVersion) {
       if (isPlaying) {
-        audioRef.current.play().catch(e => console.error("Play error:", e));
+        audioRef.current.play().catch(e => { if (e?.name !== 'AbortError' && e?.name !== 'NotAllowedError') console.error("Play error:", e); });
       } else {
         audioRef.current.pause();
       }
@@ -79,7 +89,7 @@ export default function GlobalMusicPlayer() {
     if (audioRef.current && currentVersion) {
       audioRef.current.load();
       if (isPlaying) {
-        audioRef.current.play().catch(e => console.error("Play error:", e));
+        audioRef.current.play().catch(e => { if (e?.name !== 'AbortError' && e?.name !== 'NotAllowedError') console.error("Play error:", e); });
       }
     }
   }, [currentVersion]);
@@ -94,21 +104,27 @@ export default function GlobalMusicPlayer() {
     const dur = audioRef.current.duration;
     if (dur > 0) {
       setProgress((current / dur) * 100);
+      setTime({ cur: current, dur });
     }
   };
 
+  // 앨범 창의 곡 목록에서 고르면 그 앨범 순서대로 이어서 재생
   const handleTrackSelect = (track: Track) => {
     if (activeTrack?.id === track.id) {
        togglePlay();
        return;
     }
-    setActiveTrack(track);
-    if (!track.versions.some(v => v.lang === activeLang)) {
-       setActiveLang(track.versions[0].lang);
-    }
-    setProgress(0);
-    setIsPlaying(true);
+    const list = selectedAlbum?.tracks ?? [track];
+    playQueue(list, Math.max(0, list.findIndex(tk => tk.id === track.id)));
   };
+
+  const seekTo = (pct: number) => {
+    const a = audioRef.current;
+    if (!a || !(a.duration > 0)) return;
+    a.currentTime = (pct / 100) * a.duration;
+    setProgress(pct);
+  };
+  const fmt = (s: number) => (s > 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
 
   const renderLyrics = (lyrics?: string) => {
     if (!lyrics) return null;
@@ -123,50 +139,34 @@ export default function GlobalMusicPlayer() {
 
   const activeTrackAlbum = activeTrack ? albums.find(a => a.tracks.some(tk => tk.id === activeTrack.id)) : null;
 
-  const albumIndex = activeTrackAlbum ? albums.findIndex(a => a.id === activeTrackAlbum.id) : -1;
-  const trackIndex = (activeTrackAlbum && activeTrack) ? activeTrackAlbum.tracks.findIndex(tk => tk.id === activeTrack.id) : -1;
-  const hasPrevTrack = albumIndex !== -1 && trackIndex !== -1 && (trackIndex > 0 || albumIndex > 0);
-  const hasNextTrack = albumIndex !== -1 && trackIndex !== -1 && activeTrackAlbum && (trackIndex < (activeTrackAlbum.tracks.length - 1) || albumIndex < (albums.length - 1));
-
-  const playNextTrack = () => {
-    if (!activeTrackAlbum) return;
-    const albumIndex = albums.findIndex(a => a.id === activeTrackAlbum.id);
-    if (albumIndex === -1) return;
-    
-    const trackIndex = activeTrackAlbum.tracks.findIndex(tk => tk.id === activeTrack?.id);
-    
-    // Next track in same album
-    if (trackIndex < activeTrackAlbum.tracks.length - 1) {
-      handleTrackSelect(activeTrackAlbum.tracks[trackIndex + 1]);
-    } 
-    // First track of next album (next in the list is an older album)
-    else if (albumIndex < albums.length - 1) {
-      const nextAlbum = albums[albumIndex + 1];
-      if (nextAlbum.tracks.length > 0) {
-        handleTrackSelect(nextAlbum.tracks[0]);
-      }
-    }
-  };
-
+  const hasNextTrack = queueIndex >= 0 && (queueIndex + 1 < queue.length || (repeat === 'all' && queue.length > 1));
+  const playNextTrack = playNext;
+  // 3초 넘게 들었으면 처음으로, 아니면 앞 곡으로 (음악 앱들과 같은 방식)
   const playPrevTrack = () => {
-    if (!activeTrackAlbum) return;
-    const albumIndex = albums.findIndex(a => a.id === activeTrackAlbum.id);
-    if (albumIndex === -1) return;
-    
-    const trackIndex = activeTrackAlbum.tracks.findIndex(tk => tk.id === activeTrack?.id);
-    
-    // Prev track in same album
-    if (trackIndex > 0) {
-      handleTrackSelect(activeTrackAlbum.tracks[trackIndex - 1]);
-    } 
-    // Last track of previous album (prev in the list is a newer album)
-    else if (albumIndex > 0) {
-      const prevAlbum = albums[albumIndex - 1];
-      if (prevAlbum.tracks.length > 0) {
-        handleTrackSelect(prevAlbum.tracks[prevAlbum.tracks.length - 1]);
-      }
-    }
+    if (audioRef.current && audioRef.current.currentTime > 3) { audioRef.current.currentTime = 0; return; }
+    playPrev();
   };
+  const cycleRepeat = () => setRepeat(repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off');
+
+  // 휴대폰 잠금 화면·이어폰 버튼으로도 재생·이전·다음을 조작 (Media Session)
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || !activeTrack || !currentVersion) return;
+    const ms = navigator.mediaSession;
+    ms.metadata = new MediaMetadata({
+      title: currentVersion.title.normalize('NFC'),
+      artist: 'IBIG band',
+      album: activeTrackAlbum?.title ?? '',
+      artwork: activeTrackAlbum?.coverUrl ? [{ src: activeTrackAlbum.coverUrl, sizes: '512x512' }] : [],
+    });
+    ms.setActionHandler('play', () => setIsPlaying(true));
+    ms.setActionHandler('pause', () => setIsPlaying(false));
+    ms.setActionHandler('previoustrack', () => playPrevTrack());
+    ms.setActionHandler('nexttrack', () => playNext());
+    ms.setActionHandler('seekto', (d) => { if (audioRef.current && d.seekTime != null) audioRef.current.currentTime = d.seekTime; });
+  }, [activeTrack?.id, currentVersion?.audioUrl, activeTrackAlbum?.id]);
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+  }, [isPlaying]);
 
   // Spacebar playback control
   useEffect(() => {
@@ -183,17 +183,15 @@ export default function GlobalMusicPlayer() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isPlaying, selectedAlbum]);
 
-  const hasExtraMarqueeInfo = activeTrackAlbum && activeTrack && currentVersion ? 
-    (activeTrackAlbum.description || activeTrack.credits?.composer || activeTrack.credits?.arranger || activeTrack.credits?.producer || currentVersion.vocal) : false;
-  const marqueeRepeatCount = hasExtraMarqueeInfo ? 6 : 24;
-  const marqueeDuration = hasExtraMarqueeInfo ? '60s' : '30s';
 
   return (
     <>
       <audio 
          ref={audioRef} 
          onTimeUpdate={handleTimeUpdate}
-         onEnded={() => setIsPlaying(false)}
+         onEnded={() => {
+           if (handleEnded() === 'replay' && audioRef.current) { audioRef.current.currentTime = 0; audioRef.current.play().catch(() => {}); }
+         }}
       >
         {currentVersion && <source src={currentVersion.audioUrl} />}
       </audio>
@@ -266,12 +264,15 @@ export default function GlobalMusicPlayer() {
                             {/* Mobile Play/Pause & Language Controls */}
                             <div className="flex flex-col w-full lg:hidden mt-2 gap-4">
                                <div className="flex items-center gap-4">
+                                  <button onClick={playPrevTrack} aria-label={t('playerPrev')} className="w-10 h-10 rounded-full bg-[#ECE7DC] text-t-muted flex items-center justify-center shrink-0"><SkipBack className="w-4 h-4 fill-current" /></button>
                                   <button 
                                     onClick={togglePlay}
+                                    aria-label={isPlaying ? t('playerPause') : t('playerPlay')}
                                     className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#B3350F] text-white flex items-center justify-center active:scale-95 transition-all shadow-[0_4px_15px_rgba(196,140,94,0.4)] shrink-0"
                                   >
                                     {isPlaying ? <Pause className="w-6 h-6 sm:w-7 sm:h-7 fill-current" /> : <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-current ml-1" />}
                                   </button>
+                                  <button onClick={() => { if (hasNextTrack) playNextTrack(); }} disabled={!hasNextTrack} aria-label={t('playerNext')} className="w-10 h-10 rounded-full bg-[#ECE7DC] text-t-muted disabled:opacity-40 flex items-center justify-center shrink-0"><SkipForward className="w-4 h-4 fill-current" /></button>
                                   
                                   <div className="flex flex-col min-w-0 flex-1 opacity-90">
                                      <span className="text-[12px] text-t-soft font-bold uppercase tracking-widest mb-1">Now Playing</span>
@@ -350,7 +351,7 @@ export default function GlobalMusicPlayer() {
                    </div>
                    
                    {/* Now Playing Header (Sticky on mobile) */}
-                   <div className="sticky top-0 z-30 px-6 py-5 md:px-10 md:py-8 bg-white/95 backdrop-blur-xl border-b border-[#E0DBD0] flex flex-col lg:flex-row justify-between lg:items-center gap-6 shadow-sm lg:shadow-none">
+                   <div className="sticky top-0 z-30 px-6 py-5 md:px-10 md:py-8 lg:pr-24 bg-white/95 backdrop-blur-xl border-b border-[#E0DBD0] flex flex-col lg:flex-row justify-between lg:items-center gap-6 shadow-sm lg:shadow-none">
                       <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-3 mb-2">
                              <span className="text-t-copper font-bold tracking-widest text-xs uppercase">Now Playing</span>
@@ -395,11 +396,18 @@ export default function GlobalMusicPlayer() {
                             <button onClick={() => setLyricsScale(Math.min(2.0, lyricsScale + 0.2))} className="w-8 h-8 flex items-center justify-center text-sm font-bold text-t-muted hover:text-[#121110] hover:bg-white rounded-[10px] transition-colors">A+</button>
                          </div>
 
+                         <button onClick={playPrevTrack} aria-label={t('playerPrev')} className="w-10 h-10 rounded-full bg-[#ECE7DC] text-t-muted hover:bg-[#B3350F] hover:text-white flex items-center justify-center transition-colors shrink-0">
+                           <SkipBack className="w-4 h-4 fill-current" />
+                         </button>
                          <button 
                            onClick={togglePlay}
+                           aria-label={isPlaying ? t('playerPause') : t('playerPlay')}
                            className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#B3350F] text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-lg shadow-[#B3350F]/30 shrink-0"
                          >
                            {isPlaying ? <Pause className="w-6 h-6 md:w-7 md:h-7 fill-current" /> : <Play className="w-6 h-6 md:w-7 md:h-7 fill-current ml-1" />}
+                         </button>
+                         <button onClick={() => { if (hasNextTrack) playNextTrack(); }} disabled={!hasNextTrack} aria-label={t('playerNext')} className="w-10 h-10 rounded-full bg-[#ECE7DC] text-t-muted hover:bg-[#B3350F] hover:text-white disabled:opacity-40 disabled:hover:bg-[#ECE7DC] disabled:hover:text-t-muted flex items-center justify-center transition-colors shrink-0">
+                           <SkipForward className="w-4 h-4 fill-current" />
                          </button>
                       </div>
                    </div>
@@ -456,74 +464,58 @@ export default function GlobalMusicPlayer() {
         </div>
       )}
 
-      {/* MINI PLAYER */}
+      {/* MINI PLAYER — 화면 아래에 늘 떠 있는 플레이어: 표지·곡 이름·앨범, 위치 막대, 섞기·이전·재생·다음·반복, 가사 */}
       {!selectedAlbum && activeTrack && currentVersion && activeTrackAlbum && (
-         <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-[#E0DBD0] px-4 md:px-8 py-4 z-[90] flex items-center justify-between shadow-[0_-10px_40px_rgba(0,0,0,0.08)] animate-in slide-in-from-bottom-full duration-500">
-            <div className="flex items-center gap-4 cursor-pointer group flex-1 min-w-0" onClick={() => openAlbumModal(activeTrackAlbum, currentVersion.lang)}>
-               <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden relative shadow-sm shrink-0">
-                  <Image src={activeTrackAlbum.coverUrl} alt="cover" fill className="object-cover group-hover:scale-110 transition-transform duration-300" sizes="56px" />
-               </div>
-               <div className="flex flex-col min-w-0 flex-1 relative overflow-hidden h-[45px] md:h-[50px] justify-center mask-image-x">
-                  <div className="animate-marquee w-max flex items-center h-full" style={{ animationDuration: marqueeDuration }}>
-                     {Array.from({ length: marqueeRepeatCount }).map((_, i) => (
-                       <div key={i} className="flex items-center gap-8 md:gap-12 shrink-0 pr-8 md:pr-12">
-                          <div className="flex items-baseline gap-2 shrink-0">
-                            <h4 className="font-handwriting text-xl md:text-2xl font-bold text-[#121110] leading-none group-hover:text-t-copper transition-colors">{currentVersion.title?.normalize('NFC') || currentVersion.title}</h4>
-                            <span className="text-[12px] md:text-[13px] uppercase tracking-widest text-t-copper font-bold hidden md:inline-block">
-                               {activeTrackAlbum.type === 'Album' ? t('playerViewAlbum') : t('playerViewType', { type: activeTrackAlbum.type })}
-                            </span>
-                          </div>
-                          {activeTrackAlbum.description && (
-                             <span className="text-[#2A2826] text-[15px] md:text-[18px] font-handwriting leading-none shrink-0 tracking-wide mt-1 hidden md:inline-block">
-                                {activeTrackAlbum.description?.normalize('NFC') || activeTrackAlbum.description}
-                             </span>
-                          )}
-                          {(activeTrack.credits?.composer || activeTrack.credits?.arranger || activeTrack.credits?.producer || currentVersion.vocal) && (
-                             <span className="text-t-muted text-[22px] md:text-[26px] leading-none shrink-0 tracking-wide mt-1 hidden md:inline-block">
-                                {[
-                                  activeTrack.credits?.composer ? `${t('creditComposer')}: ${activeTrack.credits?.composer}` : null,
-                                  activeTrack.credits?.arranger ? `${t('creditArranger')}: ${activeTrack.credits?.arranger}` : null,
-                                  activeTrack.credits?.producer ? `${t('creditProducer')}: ${activeTrack.credits?.producer}` : null,
-                                  currentVersion.vocal ? `${t('creditVocal')}: ${currentVersion.vocal}` : null
-                                ].filter(Boolean).join(' • ')?.normalize('NFC') || ''}
-                             </span>
-                          )}
-                       </div>
-                     ))}
-                  </div>
-               </div>
-            </div>
+         <div className="fixed bottom-0 left-0 right-0 z-[90] bg-[#FFFDF9]/95 backdrop-blur-xl border-t border-[#E0DBD0] shadow-[0_-10px_40px_rgba(0,0,0,0.08)] animate-in slide-in-from-bottom-full duration-500">
+            <input
+              type="range" min={0} max={100} step={0.1} value={progress}
+              onChange={(e) => seekTo(Number(e.target.value))}
+              aria-label={t('playerSeek')}
+              className="mini-seek absolute -top-[7px] left-0 right-0 w-full h-[14px] cursor-pointer bg-transparent"
+              style={{ ['--p' as string]: `${progress}%` }}
+            />
+            <div className="max-w-[1400px] mx-auto px-3 md:px-8 py-2.5 md:py-3 flex items-center gap-3">
+               <button
+                 type="button"
+                 className="flex items-center gap-3 flex-1 min-w-0 text-left group"
+                 onClick={() => openAlbumModal(activeTrackAlbum, currentVersion.lang)}
+                 aria-label={t('playerViewLyrics')}
+               >
+                  <span className="w-11 h-11 md:w-12 md:h-12 rounded-lg overflow-hidden relative shadow-sm shrink-0">
+                     <Image src={activeTrackAlbum.coverUrl} alt="" fill className="object-cover" sizes="48px" />
+                  </span>
+                  <span className="flex flex-col min-w-0">
+                     <span className="font-bold text-[15px] md:text-base text-[#121110] truncate group-hover:text-t-copper transition-colors">{currentVersion.title.normalize('NFC')}</span>
+                     <span className="text-[13px] text-t-muted truncate">
+                        IBIG band · {activeTrackAlbum.title.normalize('NFC')}
+                        <span className="hidden md:inline"> · {fmt(time.cur)} / {fmt(time.dur)}</span>
+                     </span>
+                  </span>
+               </button>
 
-            <div className="flex items-center gap-2 md:gap-3 shrink-0 pl-3 md:pl-5 border-l border-[#E0DBD0] ml-2">
-               <button 
-                 onClick={(e) => { e.stopPropagation(); if (hasPrevTrack) playPrevTrack(); }} 
-                 disabled={!hasPrevTrack}
-                 className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-colors ${
-                   hasPrevTrack 
-                     ? 'bg-[#ECE7DC] text-t-muted hover:bg-[#B3350F] hover:text-white cursor-pointer' 
-                     : 'bg-[#ECE7DC] text-t-soft cursor-not-allowed opacity-50'
-                 }`}
-               >
-                 <SkipBack className="w-4 h-4 md:w-5 md:h-5 fill-current" />
-               </button>
-               <button onClick={(e) => { e.stopPropagation(); togglePlay(); }} className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#B3350F] text-white flex items-center justify-center hover:scale-105 transition-transform shadow-[0_4px_15px_rgba(196,140,94,0.4)]">
-                 {isPlaying ? <Pause className="w-5 h-5 md:w-6 md:h-6 fill-current" /> : <Play className="w-5 h-5 md:w-6 md:h-6 fill-current ml-1" />}
-               </button>
-               <button 
-                 onClick={(e) => { e.stopPropagation(); if (hasNextTrack) playNextTrack(); }} 
-                 disabled={!hasNextTrack}
-                 className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-colors ${
-                   hasNextTrack 
-                     ? 'bg-[#ECE7DC] text-t-muted hover:bg-[#B3350F] hover:text-white cursor-pointer' 
-                     : 'bg-[#ECE7DC] text-t-soft cursor-not-allowed opacity-50'
-                 }`}
-               >
-                 <SkipForward className="w-4 h-4 md:w-5 md:h-5 fill-current" />
-               </button>
-               <div className="w-px h-6 bg-slate-200 mx-1"></div>
-               <button onClick={(e) => { e.stopPropagation(); stopPlayback(); }} className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#ECE7DC] text-t-muted flex items-center justify-center hover:bg-slate-200 hover:text-[#121110] transition-colors">
-                 <X className="w-5 h-5" />
-               </button>
+               <div className="flex items-center gap-1 md:gap-2 shrink-0">
+                  <button onClick={toggleShuffle} aria-pressed={shuffle} aria-label={t('playerShuffle')} className={`hidden md:flex w-10 h-10 rounded-full items-center justify-center transition-colors ${shuffle ? 'text-t-copper bg-[#B3350F]/10' : 'text-t-muted hover:bg-[#ECE7DC]'}`}>
+                    <Shuffle className="w-[18px] h-[18px]" />
+                  </button>
+                  <button onClick={playPrevTrack} aria-label={t('playerPrev')} className="w-10 h-10 rounded-full flex items-center justify-center text-[#2A2826] hover:bg-[#ECE7DC] transition-colors">
+                    <SkipBack className="w-5 h-5 fill-current" />
+                  </button>
+                  <button onClick={togglePlay} aria-label={isPlaying ? t('playerPause') : t('playerPlay')} className="w-12 h-12 rounded-full bg-[#B3350F] text-white flex items-center justify-center hover:scale-105 transition-transform shadow-[0_4px_15px_rgba(179,53,15,0.3)]">
+                    {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current ml-0.5" />}
+                  </button>
+                  <button onClick={() => { if (hasNextTrack) playNextTrack(); }} disabled={!hasNextTrack} aria-label={t('playerNext')} className="w-10 h-10 rounded-full flex items-center justify-center text-[#2A2826] hover:bg-[#ECE7DC] disabled:opacity-35 disabled:hover:bg-transparent transition-colors">
+                    <SkipForward className="w-5 h-5 fill-current" />
+                  </button>
+                  <button onClick={cycleRepeat} aria-label={t('playerRepeat')} title={t(repeat === 'one' ? 'repeatOne' : repeat === 'all' ? 'repeatAll' : 'repeatOff')} className={`hidden md:flex w-10 h-10 rounded-full items-center justify-center transition-colors ${repeat !== 'off' ? 'text-t-copper bg-[#B3350F]/10' : 'text-t-muted hover:bg-[#ECE7DC]'}`}>
+                    {repeat === 'one' ? <Repeat1 className="w-[18px] h-[18px]" /> : <Repeat className="w-[18px] h-[18px]" />}
+                  </button>
+                  <button onClick={() => openAlbumModal(activeTrackAlbum, currentVersion.lang)} aria-label={t('playerViewLyrics')} className="hidden sm:flex w-10 h-10 rounded-full items-center justify-center text-t-muted hover:bg-[#ECE7DC] transition-colors">
+                    <FileText className="w-[18px] h-[18px]" />
+                  </button>
+                  <button onClick={stopPlayback} aria-label={t('playerClose')} className="w-9 h-9 rounded-full flex items-center justify-center text-t-soft hover:bg-[#ECE7DC] hover:text-[#121110] transition-colors">
+                    <X className="w-[18px] h-[18px]" />
+                  </button>
+               </div>
             </div>
          </div>
       )}
@@ -564,6 +556,13 @@ export default function GlobalMusicPlayer() {
         .animate-waveform-2 { animation: waveform 1.1s ease-in-out infinite 0.2s; }
         .animate-waveform-3 { animation: waveform 0.9s ease-in-out infinite 0.4s; }
         .animate-waveform-4 { animation: waveform 1.2s ease-in-out infinite 0.1s; }
+        .mini-seek { -webkit-appearance: none; appearance: none; }
+        .mini-seek::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(to right, #B3350F var(--p), #E0DBD0 var(--p)); }
+        .mini-seek::-moz-range-track { height: 3px; background: #E0DBD0; }
+        .mini-seek::-moz-range-progress { height: 3px; background: #B3350F; }
+        .mini-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: #B3350F; opacity: 0; transition: opacity .2s; }
+        .mini-seek:hover::-webkit-slider-thumb, .mini-seek:focus-visible::-webkit-slider-thumb { opacity: 1; }
+        .mini-seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #B3350F; }
       `}} />
     </>
   );
