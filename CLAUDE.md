@@ -26,7 +26,7 @@
 - 이름 표기: **IBIG band** (2026-11-30 확정). 로고 글자는 `Wordmark`(굵은 IBIG + 가벼운 band)
 - 글자색 토큰(`text-t-muted`, `text-t-copper`, `text-t-gold`, `text-t-soft`)은 바탕에 따라 값이 바뀐다. 새 어두운 구획은 globals.css의 범위 목록에 추가한다
 - 본문·보조 글자 대비 4.5:1 이상, 글자 12px 이상
-- 히어로 일러스트: `HeroBand`(SVG), 로고 마크: `BandMark`(SVG, A안 '노래하는 I': 대문자 I 음표 + 주황 점). 탭·앱 아이콘도 같은 모양
+- 히어로 일러스트: `HeroBand`(SVG), 로고 마크: `BandMark`(SVG, IB 심볼 2026-12-18: 오렌지 그러데이션, 글자 모양은 바꾸지 않음). 탭·앱 아이콘도 같은 모양
 - 절대 금지: 다크모드, 인디고/퍼플/파란 계열
 
 ## 주요 기능
