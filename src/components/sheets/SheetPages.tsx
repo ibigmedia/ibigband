@@ -8,14 +8,14 @@ import { pagesForKey } from '@/lib/sheets/keys';
 interface SheetPagesProps {
   sheetId: string;
   title: string;
-  keys: string[];
+  keyCount: number;
   keyIndex: number;
   /** 프리미엄 악보를 열 때 쓰는 로그인 토큰 */
   getToken: () => Promise<string | null>;
 }
 
 /** 고른 키의 악보 쪽만 화면 너비에 맞춰 그린다. 파일은 한 번만 받아서 키를 바꿔도 바로 보인다. */
-export default function SheetPages({ sheetId, title, keys, keyIndex, getToken }: SheetPagesProps) {
+export default function SheetPages({ sheetId, title, keyCount, keyIndex, getToken }: SheetPagesProps) {
   const t = useTranslations('sheets');
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [failed, setFailed] = useState(false);
@@ -75,7 +75,7 @@ export default function SheetPages({ sheetId, title, keys, keyIndex, getToken }:
     );
   }
 
-  const pages = pagesForKey(pdf.numPages, keys, keyIndex)
+  const pages = pagesForKey(pdf.numPages, keyCount, keyIndex)
     ?? Array.from({ length: pdf.numPages }, (_, i) => i);
 
   return (

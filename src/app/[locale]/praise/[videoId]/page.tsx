@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, ExternalLink, FileText, ListMusic } from 'lucide-r
 import { Link } from '@/i18n/navigation';
 import { getPraiseVideos } from '@/lib/youtube/praiseFeed';
 import { getPraiseSongExtras } from '@/lib/praise/songData';
+import { splitSheetKeys } from '@/lib/sheets/keys';
 import { formatPraiseDate } from '@/lib/praise/formatDate';
 import SongPlayer from '@/components/praise/SongPlayer';
 import SongTrackButton from '@/components/praise/SongTrackButton';
@@ -43,6 +44,7 @@ export default async function SongPage({ params }: Props) {
   const { video, videos } = await findVideo(videoId);
   if (!video) notFound();
   const [t, extras] = await Promise.all([getTranslations('song'), getPraiseSongExtras(videoId)]);
+  const sheetKeys = splitSheetKeys(extras.sheet?.key).join(', ');
   const date = formatPraiseDate(video.publishedAt, locale);
   const more = videos.filter((v) => v.videoId !== videoId && v.instrumental === video.instrumental).slice(0, 4);
 
@@ -111,7 +113,7 @@ export default async function SongPage({ params }: Props) {
             <div className="bg-[#FFFDF9] border border-[#E0DBD0] rounded-ibig p-6">
               <h2 className="text-lg font-extrabold text-[#121110] mb-1">{t('sheet')}</h2>
               <p className="text-[15px] text-t-muted mb-4">
-                {extras.sheet.title}{extras.sheet.key && ` · ${extras.sheet.key} Key`}{extras.sheet.isPremiumOnly && ' · PREMIUM'}
+                {extras.sheet.title}{sheetKeys && ` · ${sheetKeys} Key`}{extras.sheet.isPremiumOnly && ' · PREMIUM'}
               </p>
               <Link href={`/sheets/${extras.sheet.id}`} className="inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#B3350F]">
                 {t('viewSheet')} →

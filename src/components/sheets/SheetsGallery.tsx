@@ -7,7 +7,7 @@ import { useMusicStore } from '@/store/useMusicStore';
 import { MusicAlbum } from '@/types/music';
 import { getDocById } from '@/lib/firebase/firestore';
 import { Sheet } from '@/types/sheet';
-import { BAND_SCORE, splitSheetKeys } from '@/lib/sheets/keys';
+import { splitSheetKeys } from '@/lib/sheets/keys';
 import SheetModal from '@/components/sheets/SheetModal';
 import FavoriteButton from '@/components/sheets/FavoriteButton';
 import { useAuth } from '@/lib/firebase/auth';
@@ -366,7 +366,7 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
                     <div className="flex flex-wrap gap-1">
                       {splitSheetKeys(sheet.key).map((key) => (
                         <span key={key} className="min-w-[26px] text-center text-[13px] font-bold px-1.5 py-0.5 rounded-md bg-[#F5F2EC] border border-[#E0DBD0]">
-                          {key === BAND_SCORE ? t('bandScore') : key}
+                          {key}
                         </span>
                       ))}
                     </div>

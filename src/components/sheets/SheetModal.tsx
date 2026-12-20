@@ -14,7 +14,7 @@ import SheetPages from '@/components/sheets/SheetPages';
 import { useAuth } from '@/lib/firebase/auth';
 import SheetPurchaseModal from '@/components/sheets/SheetPurchaseModal';
 import { PREMIUM_MONTHLY_PRICE_USD, SHEET_UNLOCK_VALID_DAYS } from '@/lib/pricing';
-import { BAND_SCORE, splitSheetKeys } from '@/lib/sheets/keys';
+import { hasBandPreview, splitSheetKeys } from '@/lib/sheets/keys';
 
 interface SheetModalProps {
   sheet: Sheet;
@@ -34,6 +34,8 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
 
   const keys = splitSheetKeys(sheet.key);
   const hasKeyChoice = keys.length > 1;
+  const bandPreview = hasBandPreview(sheet.key) && Boolean(sheet.thumbnailUrl);
+  const [showBand, setShowBand] = useState(false);
   const [keyIndex, setKeyIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isPurchaseOpen, setIsPurchaseOpen] = useState(false);
@@ -100,7 +102,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
       }
       const url = URL.createObjectURL(await res.blob());
       const link = document.createElement('a');
-      const suffix = query.startsWith('key=') ? ` (${keys[keyIndex] === BAND_SCORE ? BAND_SCORE : `${keys[keyIndex]} Key`})` : '';
+      const suffix = query.startsWith('key=') ? ` (${keys[keyIndex]} Key)` : '';
       link.href = url;
       link.download = `${sheet.title}${suffix}.pdf`;
       link.click();
@@ -128,9 +130,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
     }
   };
 
-  const downloadLabel = !hasKeyChoice
-    ? tx('downloadPdf')
-    : keys[keyIndex] === BAND_SCORE ? tx('downloadBand') : tx('downloadKey', { key: keys[keyIndex] });
+  const downloadLabel = hasKeyChoice ? tx('downloadKey', { key: keys[keyIndex] }) : tx('downloadPdf');
 
   const downloadAction = (query: string, label: React.ReactNode, className: string) =>
     sheet.isPremiumOnly ? (
@@ -139,7 +139,9 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
       <a href={fileUrl(query)} className={className}>{label}</a>
     );
 
-  const mainAction = isPdfLocked ? (
+  const mainAction = showBand ? (
+    <p className="py-2.5 px-4 text-center text-sm text-t-muted">{tx('bandPreviewNote')}</p>
+  ) : isPdfLocked ? (
     <button
       type="button"
       onClick={() => {
@@ -187,26 +189,40 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
         </div>
 
         {/* 키 고르기 — 악보를 내려도 늘 보이게 위에 고정 */}
-        {hasKeyChoice && !isPdfLocked && (
+        {(hasKeyChoice || bandPreview) && !isPdfLocked && (
           <div className="px-4 lg:px-6 pb-3 shrink-0 flex items-center gap-3">
-            <span className="hidden sm:block text-sm font-bold shrink-0">{tx(keys[0] === BAND_SCORE ? 'pickScore' : 'pickKey')}</span>
-            <div role="group" aria-label={tx(keys[0] === BAND_SCORE ? 'pickScore' : 'pickKey')} className="flex flex-wrap gap-2">
+            <span className="hidden sm:block text-sm font-bold shrink-0">{tx('pickKey')}</span>
+            <div role="group" aria-label={tx('pickKey')} className="flex flex-wrap gap-2">
               {keys.map((key, i) => (
                 <button
                   key={key}
                   type="button"
-                  aria-pressed={i === keyIndex}
-                  aria-label={key === BAND_SCORE ? tx('bandScore') : tx('keyLabel', { key })}
-                  onClick={() => { setKeyIndex(i); scrollRef.current?.scrollTo({ top: 0 }); }}
+                  aria-pressed={!showBand && i === keyIndex}
+                  aria-label={tx('keyLabel', { key })}
+                  onClick={() => { setShowBand(false); setKeyIndex(i); scrollRef.current?.scrollTo({ top: 0 }); }}
                   className={`min-w-[46px] h-11 px-3 rounded-full text-base font-bold transition-colors ${
-                    i === keyIndex
+                    !showBand && i === keyIndex
                       ? 'bg-[#121110] text-white'
                       : 'bg-[#FFFDF9] border border-[#E0DBD0] text-[#121110] hover:bg-[#ECE7DC]'
                   }`}
                 >
-                  {key === BAND_SCORE ? tx('bandScore') : key}
+                  {key}
                 </button>
               ))}
+              {bandPreview && (
+                <button
+                  type="button"
+                  aria-pressed={showBand}
+                  onClick={() => { setShowBand(true); scrollRef.current?.scrollTo({ top: 0 }); }}
+                  className={`h-11 px-4 rounded-full text-base font-bold transition-colors ${
+                    showBand
+                      ? 'bg-[#121110] text-white'
+                      : 'bg-[#FFFDF9] border border-[#E0DBD0] text-[#121110] hover:bg-[#ECE7DC]'
+                  }`}
+                >
+                  {tx('bandPreview')}
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -215,11 +231,11 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
           <div className="p-3 lg:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6">
             {/* 악보 */}
             <div className="w-full lg:flex-1 min-w-0">
-              {!isPdfLocked && hasPdf ? (
+              {!showBand && !isPdfLocked && hasPdf ? (
                 <SheetPages
                   sheetId={sheet.id}
                   title={sheet.title}
-                  keys={keys}
+                  keyCount={keys.length}
                   keyIndex={keyIndex}
                   getToken={getToken}
                 />
@@ -256,8 +272,8 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
             <div className="w-full lg:w-[300px] shrink-0 space-y-4">
               <div className="space-y-2">
                 <div className="hidden lg:block">{mainAction}</div>
-                {hasKeyChoice && hasPdf && !isPdfLocked &&
-                  downloadAction('download=1', tx(keys[0] === BAND_SCORE ? 'downloadAllScores' : 'downloadAllKeys'), SECONDARY_BUTTON)}
+                {hasKeyChoice && hasPdf && !isPdfLocked && !showBand &&
+                  downloadAction('download=1', tx('downloadAllKeys'), SECONDARY_BUTTON)}
               </div>
 
               {isPdfLocked && (
