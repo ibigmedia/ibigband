@@ -4,7 +4,7 @@ import { adminDb } from '@/lib/firebase/admin';
 import { corsHeaders, handlePreflight } from '@/lib/api/cors';
 import { verifyUser, isErrorResponse } from '@/lib/api-auth';
 import { canDownloadPremiumSheet } from '@/lib/sheets/access';
-import { pagesForKey, splitSheetKeys } from '@/lib/sheets/keys';
+import { BAND_SCORE, pagesForKey, splitSheetKeys } from '@/lib/sheets/keys';
 
 export const OPTIONS = handlePreflight;
 
@@ -63,15 +63,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       const index = Number(keyParam) - 1;
       const original = await PDFDocument.load(await source.arrayBuffer());
       const pages = Number.isInteger(index)
-        ? pagesForKey(original.getPageCount(), keys.length, index)
+        ? pagesForKey(original.getPageCount(), keys, index)
         : null;
       if (!pages) return fail('이 키의 악보를 찾을 수 없습니다.', 404);
 
+      const label = keys[index] === BAND_SCORE ? BAND_SCORE : `${keys[index]} Key`;
       const single = await PDFDocument.create();
       (await single.copyPages(original, pages)).forEach((page) => single.addPage(page));
-      single.setTitle(`${title} (${keys[index]} Key)`);
+      single.setTitle(`${title} (${label})`);
       body = new Blob([(await single.save()) as Uint8Array<ArrayBuffer>]);
-      fileName = `${title} (${keys[index]} Key).pdf`;
+      fileName = `${title} (${label}).pdf`;
     }
 
     const attach = keyParam !== null || query.get('download') === '1';

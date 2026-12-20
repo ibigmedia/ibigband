@@ -14,7 +14,7 @@ import SheetPages from '@/components/sheets/SheetPages';
 import { useAuth } from '@/lib/firebase/auth';
 import SheetPurchaseModal from '@/components/sheets/SheetPurchaseModal';
 import { PREMIUM_MONTHLY_PRICE_USD, SHEET_UNLOCK_VALID_DAYS } from '@/lib/pricing';
-import { splitSheetKeys } from '@/lib/sheets/keys';
+import { BAND_SCORE, splitSheetKeys } from '@/lib/sheets/keys';
 
 interface SheetModalProps {
   sheet: Sheet;
@@ -100,7 +100,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
       }
       const url = URL.createObjectURL(await res.blob());
       const link = document.createElement('a');
-      const suffix = query.startsWith('key=') ? ` (${keys[keyIndex]} Key)` : '';
+      const suffix = query.startsWith('key=') ? ` (${keys[keyIndex] === BAND_SCORE ? BAND_SCORE : `${keys[keyIndex]} Key`})` : '';
       link.href = url;
       link.download = `${sheet.title}${suffix}.pdf`;
       link.click();
@@ -128,7 +128,9 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
     }
   };
 
-  const downloadLabel = hasKeyChoice ? tx('downloadKey', { key: keys[keyIndex] }) : tx('downloadPdf');
+  const downloadLabel = !hasKeyChoice
+    ? tx('downloadPdf')
+    : keys[keyIndex] === BAND_SCORE ? tx('downloadBand') : tx('downloadKey', { key: keys[keyIndex] });
 
   const downloadAction = (query: string, label: React.ReactNode, className: string) =>
     sheet.isPremiumOnly ? (
@@ -187,14 +189,14 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
         {/* 키 고르기 — 악보를 내려도 늘 보이게 위에 고정 */}
         {hasKeyChoice && !isPdfLocked && (
           <div className="px-4 lg:px-6 pb-3 shrink-0 flex items-center gap-3">
-            <span className="hidden sm:block text-sm font-bold shrink-0">{tx('pickKey')}</span>
-            <div role="group" aria-label={tx('pickKey')} className="flex flex-wrap gap-2">
+            <span className="hidden sm:block text-sm font-bold shrink-0">{tx(keys[0] === BAND_SCORE ? 'pickScore' : 'pickKey')}</span>
+            <div role="group" aria-label={tx(keys[0] === BAND_SCORE ? 'pickScore' : 'pickKey')} className="flex flex-wrap gap-2">
               {keys.map((key, i) => (
                 <button
                   key={key}
                   type="button"
                   aria-pressed={i === keyIndex}
-                  aria-label={tx('keyLabel', { key })}
+                  aria-label={key === BAND_SCORE ? tx('bandScore') : tx('keyLabel', { key })}
                   onClick={() => { setKeyIndex(i); scrollRef.current?.scrollTo({ top: 0 }); }}
                   className={`min-w-[46px] h-11 px-3 rounded-full text-base font-bold transition-colors ${
                     i === keyIndex
@@ -202,7 +204,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
                       : 'bg-[#FFFDF9] border border-[#E0DBD0] text-[#121110] hover:bg-[#ECE7DC]'
                   }`}
                 >
-                  {key}
+                  {key === BAND_SCORE ? tx('bandScore') : key}
                 </button>
               ))}
             </div>
@@ -217,7 +219,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
                 <SheetPages
                   sheetId={sheet.id}
                   title={sheet.title}
-                  keyCount={keys.length}
+                  keys={keys}
                   keyIndex={keyIndex}
                   getToken={getToken}
                 />
@@ -255,7 +257,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
               <div className="space-y-2">
                 <div className="hidden lg:block">{mainAction}</div>
                 {hasKeyChoice && hasPdf && !isPdfLocked &&
-                  downloadAction('download=1', tx('downloadAllKeys'), SECONDARY_BUTTON)}
+                  downloadAction('download=1', tx(keys[0] === BAND_SCORE ? 'downloadAllScores' : 'downloadAllKeys'), SECONDARY_BUTTON)}
               </div>
 
               {isPdfLocked && (
