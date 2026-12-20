@@ -72,7 +72,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (userSnap.exists()) {
           setUserData(userSnap.data() as UserData);
         } else {
-          // 구글 로그인으로 처음 접속한 경우 자동 생성 (approved)
+          // 처음 접속하면 회원 정보를 만든다. 구글 로그인은 바로 승인, 이메일 가입은 관리자 승인 대기
+          // (Firestore 규칙도 같은 기준으로 막는다)
+          const isGoogle = firebaseUser.providerData.some((p) => p.providerId === 'google.com');
           const newUserData: UserData = {
             uid: firebaseUser.uid,
             email: firebaseUser.email,
@@ -80,7 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             photoURL: firebaseUser.photoURL,
             isPremium: false,
             role: 'user',
-            status: 'approved',
+            status: isGoogle ? 'approved' : 'pending',
             createdAt: serverTimestamp(),
           };
           await setDoc(userRef, newUserData);
