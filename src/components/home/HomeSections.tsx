@@ -387,7 +387,7 @@ export default function HomeSections({ showIntro }: { showIntro: boolean }) {
       </section>
 
       {previewSheet && (
-        <SheetModal sheet={previewSheet} onClose={() => setPreviewSheet(null)} theme="light" />
+        <SheetModal sheet={previewSheet} onClose={() => setPreviewSheet(null)} />
       )}
     </div>
   );
