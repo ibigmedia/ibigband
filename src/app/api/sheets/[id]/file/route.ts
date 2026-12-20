@@ -8,6 +8,15 @@ import { pagesForKey, splitSheetKeys } from '@/lib/sheets/keys';
 
 export const OPTIONS = handlePreflight;
 
+/** 서버가 엉뚱한 주소에 접속하지 않도록, 우리 Firebase Storage 파일만 가져온다 */
+function isOwnStorageUrl(value: string): boolean {
+  const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  if (!bucket || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  return url.origin === 'https://firebasestorage.googleapis.com'
+    && url.pathname.startsWith(`/v0/b/${bucket}/o/`);
+}
+
 /**
  * 악보 PDF 파일을 바로 내려 주는 라우트.
  * GET /api/sheets/[id]/file            → 전체 PDF (화면에서 보기용)
@@ -40,7 +49,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     }
     if (!data.pdfUrl) return fail('해당 파일이 등록되어 있지 않습니다.', 404);
 
-    const source = await fetch(data.pdfUrl, { cache: 'no-store' });
+    if (!isOwnStorageUrl(data.pdfUrl)) return fail('악보 파일 주소가 올바르지 않습니다.', 502);
+
+    const source = await fetch(data.pdfUrl, { cache: 'no-store', redirect: 'error' });
     if (!source.ok || !source.body) return fail('악보 파일을 가져오지 못했습니다.', 502);
 
     const title = (data.title || 'sheet').normalize('NFC').trim();
