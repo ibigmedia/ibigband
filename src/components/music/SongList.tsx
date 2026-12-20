@@ -39,7 +39,7 @@ export default function SongList({ albums }: { albums: MusicAlbum[] }) {
   return (
     <section className="flex flex-col gap-5" aria-labelledby="music-title">
       <div className="flex flex-col md:flex-row md:items-end gap-4 md:gap-6">
-        <h1 id="music-title" className="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#121110] font-serif shrink-0">
+        <h1 id="music-title" className="text-[32px] lg:text-[40px] font-extrabold tracking-tight text-[#121110] font-serif shrink-0">
           {t('pageTitle')}<span className="text-t-copper">.</span>
         </h1>
         <div className="flex flex-1 flex-col sm:flex-row sm:items-center gap-2 md:justify-end">

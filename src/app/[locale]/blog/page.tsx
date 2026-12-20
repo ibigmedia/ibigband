@@ -27,7 +27,7 @@ export default async function BlogPage({ params }: Props) {
     <div className="flex-1 flex flex-col bg-[#F5F2EC]">
       {/* Header Section */}
       <section className="pt-16 pb-8 px-6 text-center border-b border-[#78716A]/10 bg-white">
-        <h1 className="text-4xl md:text-6xl font-handwriting mb-4 text-t-gold">IBIG band Journal</h1>
+        <h1 className="text-[32px] md:text-5xl font-handwriting mb-4 text-t-gold">IBIG band Journal</h1>
         <p className="text-t-muted text-lg font-normal italic max-w-2xl mx-auto">{t('subtitle')}</p>
         <MeditationTabs className="mt-8" />
       </section>

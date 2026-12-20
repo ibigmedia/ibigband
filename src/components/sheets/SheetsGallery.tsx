@@ -208,7 +208,7 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
   return (
     <div className="flex-1 bg-[#F5F2EC] text-[#121110] pt-8 md:pt-12 pb-16">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        <h1 className="text-3xl md:text-4xl font-black mb-1">{t('galleryTitle')}</h1>
+        <h1 className="text-[28px] md:text-[32px] font-black mb-1">{t('galleryTitle')}</h1>
         <p className="text-t-soft mb-5">{t('gallerySubtitle')}</p>
 
         {/* Search and Filter */}

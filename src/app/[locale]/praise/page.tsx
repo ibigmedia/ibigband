@@ -33,7 +33,7 @@ export default async function PraisePage({ params }: Props) {
         <p className="text-t-copper text-sm font-bold tracking-wide mb-3">{t('eyebrow')}</p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div>
-            <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.04em] text-[#121110] mb-3">{t('title')}</h1>
+            <h1 className="text-[32px] md:text-5xl font-extrabold tracking-[-0.04em] text-[#121110] mb-3">{t('title')}</h1>
             <p className="text-t-muted text-base md:text-lg max-w-2xl break-keep">{t('subtitle')}</p>
           </div>
           <a
