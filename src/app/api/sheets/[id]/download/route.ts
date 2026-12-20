@@ -1,8 +1,8 @@
 import { adminDb } from '@/lib/firebase/admin';
 import { NextResponse } from 'next/server';
 import { corsHeaders, handlePreflight } from '@/lib/api/cors';
-import { verifyUser, canAccessPremium, isErrorResponse } from '@/lib/api-auth';
-import type { SheetPurchase } from '@/types/purchase';
+import { verifyUser, isErrorResponse } from '@/lib/api-auth';
+import { canDownloadPremiumSheet } from '@/lib/sheets/access';
 
 export const OPTIONS = handlePreflight;
 
@@ -43,22 +43,7 @@ export async function GET(
     const data = snap.data() as { isPremiumOnly?: boolean; pdfUrl?: string };
 
     if (data.isPremiumOnly) {
-      const hasMembership = canAccessPremium(verified);
-      let hasValidPurchase = false;
-
-      if (!hasMembership && verified) {
-        const purchaseSnap = await adminDb
-          .collection('users').doc(verified.uid)
-          .collection('purchasedSheets').doc(id)
-          .get();
-        if (purchaseSnap.exists) {
-          const p = purchaseSnap.data() as SheetPurchase | undefined;
-          const exp = p?.expiresAt ? Date.parse(p.expiresAt) : 0;
-          hasValidPurchase = Number.isFinite(exp) && exp > Date.now();
-        }
-      }
-
-      if (!hasMembership && !hasValidPurchase) {
+      if (!(await canDownloadPremiumSheet(verified, id))) {
         const reason = verified ? 'upgrade' : 'login';
         return NextResponse.json(
           { error: '프리미엄 전용 악보입니다.', reason },

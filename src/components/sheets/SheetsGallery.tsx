@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Search, Music, PlayCircle, Activity, Hash } from 'lucide-react';
+import { Search, Music, PlayCircle } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
-import { Button } from '@/components/ui/Button';
 import { useMusicStore } from '@/store/useMusicStore';
 import { MusicAlbum } from '@/types/music';
 import { getDocById } from '@/lib/firebase/firestore';
 import { Sheet } from '@/types/sheet';
+import { splitSheetKeys } from '@/lib/sheets/keys';
 import SheetModal from '@/components/sheets/SheetModal';
 import FavoriteButton from '@/components/sheets/FavoriteButton';
 import { useAuth } from '@/lib/firebase/auth';
@@ -206,22 +206,13 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
   };
 
   return (
-    <div className="flex-1 bg-[#F5F2EC] text-[#121110] pt-12 md:pt-16 pb-16">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#E8481C] to-[#E8481C] mb-4">
-              {t('galleryTitle')}
-            </h1>
-            <p className="text-lg text-t-soft max-w-2xl">
-              {t('gallerySubtitle')}
-            </p>
-          </div>
-        </div>
+    <div className="flex-1 bg-[#F5F2EC] text-[#121110] pt-8 md:pt-12 pb-16">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+        <h1 className="text-3xl md:text-4xl font-black mb-1">{t('galleryTitle')}</h1>
+        <p className="text-t-soft mb-5">{t('gallerySubtitle')}</p>
 
         {/* Search and Filter */}
-        <div className="flex flex-col md:flex-row gap-4 mb-8">
+        <div className="flex flex-col md:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-t-soft" />
             <Input
@@ -275,15 +266,15 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
             <p className="text-t-soft">{t('notFoundHint')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
             {filteredSheets.map((sheet) => (
               <div
                 key={sheet.id}
                 onClick={() => openSheet(sheet)}
-                className="group cursor-pointer bg-[#FFFDF9] border border-[#E0DBD0] rounded-3xl overflow-hidden hover:bg-[#ECE7DC] transition-all duration-300 hover:shadow-[0_0_30px_rgba(230,199,156,0.1)] hover:-translate-y-1 flex flex-col pt-1"
+                className="group cursor-pointer bg-[#FFFDF9] border border-[#E0DBD0] rounded-2xl overflow-hidden hover:shadow-md transition-shadow flex flex-col"
               >
                 {/* Thumbnail Area — 게스트의 프리미엄 카드만 하단 부분 블러, 로그인 시 선명 */}
-                <div className="aspect-[4/5] relative bg-[#F5F2EC] overflow-hidden m-4 rounded-xl border border-[#E0DBD0] flex items-center justify-center">
+                <div className="aspect-[4/5] relative bg-[#F5F2EC] overflow-hidden border-b border-[#E0DBD0] flex items-center justify-center">
                   {sheet.thumbnailUrl ? (
                     <>
                       {/* 원본(약 2500px)을 카드 크기로 줄여 받음 — 선명하고 가볍게 */}
@@ -291,7 +282,7 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
                         src={sheet.thumbnailUrl}
                         alt={sheet.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                         quality={80}
                         draggable={false}
                         onContextMenu={(e) => e.preventDefault()}
@@ -302,7 +293,7 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
                           WebkitUserDrag: 'none',
                           WebkitTouchCallout: 'none',
                         } as React.CSSProperties}
-                        className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        className="object-cover object-top"
                       />
                       {sheet.isPremiumOnly && !user && (
                         <div
@@ -347,64 +338,41 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
                     )}
                   </div>
                   {/* 즐겨찾기 하트 */}
-                  <div className="absolute top-3 right-3">
+                  <div className="absolute bottom-2 right-2">
                     <FavoriteButton
                       sheet={sheet}
                       size={18}
+                      className="w-11 h-11 rounded-full bg-[#FFFDF9] border border-[#E0DBD0] flex items-center justify-center"
                       isFavorited={favoriteSheetIds.includes(sheet.id)}
                       onToggle={(nextFavorited) => handleFavoriteToggle(sheet.id, nextFavorited)}
                     />
                   </div>
                 </div>
 
-                {/* Content Area */}
-                <div className="px-6 pb-6 flex-1 flex flex-col">
-                  <div className="mb-4">
-                    <h3 className="text-xl md:text-2xl text-[#121110] mb-1 line-clamp-1 tracking-normal leading-tight group-hover:text-t-gold transition-colors font-handwriting">
-                      {sheet.title}
-                    </h3>
-                    <p className="text-t-soft text-sm flex items-center gap-1 font-medium">
-                      <Music className="w-3.5 h-3.5" /> {sheet.artistId || t('unknownArtist')}
-                    </p>
-                  </div>
-
-                  {/* Indicators (잠긴 sheet도 파일 존재 여부 표시) */}
-                  <div className="flex gap-2 mb-4">
-                    {(sheet.hasPdf ?? Boolean(sheet.pdfUrl)) && <span className="text-[12px] px-2 py-0.5 rounded-md bg-green-500/10 text-green-800 border border-green-500/20 font-bold">{t('badgePdf')}</span>}
-                    {(sheet.hasAudio ?? Boolean(sheet.audioUrl)) && <span className="text-[12px] px-2 py-0.5 rounded-md bg-[#F8D9CC] text-[#B3350F] border border-[#F8D9CC] font-bold">{t('badgeAudio')}</span>}
-                  </div>
-
-                  {/* Metadata Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {sheet.bpm && (
-                      <span className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-lg bg-[#FFFDF9] text-t-soft">
-                        <Activity className="w-3 h-3 text-t-gold" /> {sheet.bpm} BPM
-                      </span>
-                    )}
-                    {sheet.key && (
-                      <span className="inline-flex items-center gap-1 text-xs px-2 py-1 rounded-lg bg-[#FFFDF9] text-t-soft">
-                        <Hash className="w-3 h-3 text-t-gold" /> {sheet.key}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Footer & Action */}
-                  <div className="flex items-center justify-between mt-auto">
-                    <div className="flex flex-col">
-                      <span className="text-lg font-black text-[#121110]">
-                        {sheet.price === '0' || sheet.price === '' || !sheet.price ? t('free') : `$${sheet.price}`}
-                      </span>
-                    </div>
-
-                    <Button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openSheet(sheet);
-                      }}
-                      className="bg-[#E8481C] !text-[#121110] hover:bg-[#E8481C] rounded-full px-5 transition-all text-sm font-black shadow-lg shadow-[#E8481C]/20"
+                {/* 제목 · 키 · 가격 */}
+                <div className="p-3 md:p-4 flex-1 flex flex-col">
+                  <h3 className="leading-snug">
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); openSheet(sheet); }}
+                      className="text-left text-[17px] md:text-xl font-handwriting line-clamp-2 group-hover:text-t-gold transition-colors"
                     >
-                      {t('details')}
-                    </Button>
+                      {sheet.title}
+                    </button>
+                  </h3>
+                  <p className="text-t-soft text-[13px] truncate mb-2.5">{sheet.artistId || t('unknownArtist')}</p>
+
+                  <div className="mt-auto flex items-end justify-between gap-2">
+                    <div className="flex flex-wrap gap-1">
+                      {splitSheetKeys(sheet.key).map((key) => (
+                        <span key={key} className="min-w-[26px] text-center text-[13px] font-bold px-1.5 py-0.5 rounded-md bg-[#F5F2EC] border border-[#E0DBD0]">
+                          {key}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="text-[13px] font-bold text-t-gold shrink-0">
+                      {sheet.price === '0' || !sheet.price ? t('free') : `$${sheet.price}`}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -418,7 +386,6 @@ export default function SheetsGallery({ initialSheetId }: SheetsGalleryProps) {
         <SheetModal
           sheet={previewSheet}
           onClose={closeSheet}
-          theme="dark"
         />
       )}
 
