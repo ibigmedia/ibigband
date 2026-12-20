@@ -61,7 +61,7 @@ export default async function SongPage({ params }: Props) {
               {video.instrumental ? t('instrumental') : t('worship')}
               {date && <span className="font-medium text-t-soft"> · {date}</span>}
             </p>
-            <h1 className="text-[40px] sm:text-[52px] md:text-[64px] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#121110] break-keep">{video.name}</h1>
+            <h1 className="text-[30px] sm:text-[38px] md:text-[46px] font-extrabold leading-[1.15] tracking-[-0.035em] text-[#121110] break-keep">{video.name}</h1>
             {video.subtitle && <p className="mt-2 md:mt-3 text-lg md:text-2xl font-bold text-t-muted tracking-tight">{video.subtitle}</p>}
             {video.scripture && (
               <p className="mt-3 md:mt-4 inline-flex items-center gap-2 text-[15px] md:text-base text-t-muted">

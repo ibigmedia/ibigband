@@ -102,7 +102,7 @@ export default function HomeSections({ showIntro }: { showIntro: boolean }) {
         <div className="-mt-6 md:-mt-16 mb-8 md:mb-14 w-full max-w-[340px] sm:max-w-[460px] md:max-w-[640px] lg:max-w-[780px] h-auto relative z-10 mx-auto opacity-90 transform transition-transform hover:scale-105 duration-500">
           <HeroBand />
         </div>
-        <h1 className="text-[32px] sm:text-[45px] md:text-[66px] font-handwriting mb-3 md:mb-6 leading-[1.05] md:leading-[1.05] text-[#121110] relative z-10 tracking-[-0.06em] break-keep">
+        <h1 className="text-[28px] sm:text-[38px] md:text-[54px] font-handwriting mb-3 md:mb-6 leading-[1.05] md:leading-[1.05] text-[#121110] relative z-10 tracking-[-0.06em] break-keep">
           {t('heroLine1')} <br />
           <span className="text-t-gold tracking-[-0.08em]">{t('heroHighlight')}</span>
         </h1>

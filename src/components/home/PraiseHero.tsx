@@ -73,7 +73,7 @@ export default function PraiseHero({ videos, variant = 'home' }: Props) {
             {isLatest ? t('praiseNew') : t('praiseFromList')}
             {date && <span className="font-medium text-t-soft">· {date}</span>}
           </p>
-          <Title id="praise-hero-title" className="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] font-extrabold leading-[1.05] tracking-[-0.04em] text-[#121110] break-keep">
+          <Title id="praise-hero-title" className="text-[30px] sm:text-[38px] md:text-[44px] lg:text-[46px] font-extrabold leading-[1.15] tracking-[-0.035em] text-[#121110] break-keep">
             {current.name}
           </Title>
           {current.subtitle && (

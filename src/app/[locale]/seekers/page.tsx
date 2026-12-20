@@ -132,7 +132,7 @@ export default function SeekersPage() {
         }}
       >
         <p className="text-[1rem] md:text-[1.05rem] tracking-[0.25em] text-t-copper uppercase mb-8 animate-fade-up delay-200" dangerouslySetInnerHTML={{ __html: clean(settings?.heroLabel || t('heroLabelDefault')) }} />
-        <h1 className="font-serif text-[clamp(2.5rem,7vw,5rem)] font-normal leading-[1.05] tracking-[-0.02em] text-[#121110] mb-8 animate-fade-up delay-400" dangerouslySetInnerHTML={{ __html: clean(settings?.heroTitle || 'Questions<br />worth <em class="italic text-t-copper">asking.</em>') }} />
+        <h1 className="font-serif text-[clamp(2.125rem,5.8vw,4rem)] font-normal leading-[1.05] tracking-[-0.02em] text-[#121110] mb-8 animate-fade-up delay-400" dangerouslySetInnerHTML={{ __html: clean(settings?.heroTitle || 'Questions<br />worth <em class="italic text-t-copper">asking.</em>') }} />
         <p className="text-[1.05rem] text-t-muted max-w-[540px] mx-auto mb-12 animate-fade-up delay-600" dangerouslySetInnerHTML={{ __html: clean(settings?.heroSubtitle || t('heroSubtitleDefault')) }} />
         <div className="w-[1px] h-[60px] bg-gradient-to-b from-[#B3350F] to-transparent mx-auto animate-fade-up delay-800"></div>
       </section>

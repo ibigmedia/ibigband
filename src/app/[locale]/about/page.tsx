@@ -36,7 +36,7 @@ function AboutContent() {
     <div className="flex-1 py-16 md:py-24 px-5 md:px-8">
       <div className="max-w-3xl mx-auto">
         <header className="text-center mb-12 md:mb-20">
-          <h1 className="font-handwriting text-4xl md:text-6xl text-[#121110] mb-6">
+          <h1 className="font-handwriting text-[32px] md:text-5xl text-[#121110] mb-6">
             {t('title')}
           </h1>
           <p className="text-lg md:text-xl text-t-muted leading-relaxed">
