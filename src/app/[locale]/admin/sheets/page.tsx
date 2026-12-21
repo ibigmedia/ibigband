@@ -7,6 +7,7 @@ import { uploadFile } from '@/lib/firebase/storage';
 import { Plus, Edit, Trash2, FileText, Music, Loader2, Video, Save, LayoutGrid, CheckCircle, Search, Activity, Hash, TagIcon, UploadCloud, PlayCircle, ChevronRight, Disc3, Copy, Check } from 'lucide-react';
 import { useAuth } from '@/lib/firebase/auth';
 import { MusicAlbum } from '@/types/music';
+import type { SheetStat } from '@/app/api/admin/sheet-stats/route';
 
 export default function AdminSheetsPage() {
   const { user } = useAuth();
@@ -95,6 +96,21 @@ export default function AdminSheetsPage() {
       console.error(e);
     }
   };
+
+  // 곡별 다운로드 수(2026-12-21부터 집계)
+  const [stats, setStats] = useState<Record<string, SheetStat>>({});
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      try {
+        const res = await fetch('/api/admin/sheet-stats', { headers: { Authorization: `Bearer ${await user.getIdToken()}` }, cache: 'no-store' });
+        if (res.ok) setStats(await res.json());
+      } catch (e) {
+        console.warn('다운로드 수를 불러오지 못했습니다:', e);
+      }
+    })();
+  }, [user]);
+  const totalDownloads = Object.values(stats).reduce((n, x) => n + x.downloads, 0);
 
   const fetchSheets = async () => {
     setLoading(true);
@@ -297,7 +313,7 @@ export default function AdminSheetsPage() {
              <h2 className="text-xl font-bold text-[#121110] flex items-center gap-2">
                <LayoutGrid className="w-5 h-5 text-t-copper"/> 라이브러리 목록
              </h2>
-             <span className="text-xs bg-[#ECE7DC] px-2 py-1 rounded-md text-t-muted">{sheets.length} 개</span>
+             <span className="text-xs bg-[#ECE7DC] px-2 py-1 rounded-md text-t-muted" title="2026-12-21부터 센 다운로드 수">{sheets.length} 개 · 다운로드 {totalDownloads}회</span>
           </div>
           <div className="relative">
              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-t-muted"/>
@@ -334,6 +350,14 @@ export default function AdminSheetsPage() {
                   <div className="flex items-center gap-2 mt-1.5">
                     {sheet.pdfUrl && <span className="w-2 h-2 rounded-full bg-green-500" title="악보 포함"></span>}
                     {sheet.audioUrl && <span className="w-2 h-2 rounded-full bg-blue-500" title="MR 포함"></span>}
+                    {stats[sheet.id!] && (
+                      <span
+                        className="text-xs text-t-muted truncate"
+                        title={Object.entries(stats[sheet.id!].byKey).map(([k, n]) => `${k} ${n}회`).join(', ')}
+                      >
+                        다운로드 {stats[sheet.id!].downloads}회 · {Object.entries(stats[sheet.id!].byKey).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <button
