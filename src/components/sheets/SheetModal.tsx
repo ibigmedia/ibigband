@@ -106,6 +106,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
       link.href = url;
       link.download = `${sheet.title}${suffix}.pdf`;
       link.click();
+      recordDownload(query);
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (e) {
       console.error('다운로드 요청 실패:', e);
@@ -130,13 +131,27 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
     }
   };
 
+  // 내려받기 기록: 곡별 다운로드 수(사이트 데이터)와 구글 애널리틱스 이벤트
+  const recordDownload = (query: string) => {
+    const keyName = query.startsWith('key=') ? keys[keyIndex] : '전체';
+    try {
+      const body = new Blob([JSON.stringify({ key: keyName })], { type: 'application/json' });
+      const url = `/api/sheets/${sheet.id}/downloaded`;
+      if (!navigator.sendBeacon?.(url, body)) fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      gtag?.('event', 'sheet_download', { sheet_id: sheet.id, sheet_title: sheet.title, sheet_key: keyName });
+    } catch (e) {
+      console.warn('다운로드 기록 실패:', e);
+    }
+  };
+
   const downloadLabel = hasKeyChoice ? tx('downloadKey', { key: keys[keyIndex] }) : tx('downloadPdf');
 
   const downloadAction = (query: string, label: React.ReactNode, className: string) =>
     sheet.isPremiumOnly ? (
       <button type="button" onClick={() => downloadWithToken(query)} className={className}>{label}</button>
     ) : (
-      <a href={fileUrl(query)} className={className}>{label}</a>
+      <a href={fileUrl(query)} onClick={() => recordDownload(query)} className={className}>{label}</a>
     );
 
   const mainAction = showBand ? (
