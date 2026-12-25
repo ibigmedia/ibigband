@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { X, ListMusic, Maximize, Minimize, ExternalLink } from 'lucide-react';
 import { PLAY_STORAGE_KEY, type PlaySong } from '@/lib/setlist/play';
+import { splitSheetKeys, pagesForKey } from '@/lib/sheets/keys';
+
+const KEY_PICK_STORAGE = 'ibigband_play_keys';
 
 // --- 한 장(쪽) 단위 ---
 type Source =
@@ -13,9 +16,34 @@ type Source =
 
 interface Sheet {
   song: number;      // 셋리스트에서 몇 번째 곡인지 (0부터)
-  page: number;      // 그 곡에서 몇 번째 쪽인지 (0부터)
-  count: number;     // 그 곡의 전체 쪽 수
+  page: number;      // 그 곡(고른 키)에서 몇 번째 쪽인지 (0부터)
+  count: number;     // 그 곡(고른 키)의 쪽 수
+  pdfPage: number;   // PDF 안의 실제 쪽 번호 (1부터)
+  keyLabel?: string; // 고른 키 (여러 키가 든 악보만)
   source: Source;
+}
+
+/** 곡마다 고른 키의 쪽만 골라 한 줄로 잇는다 */
+function buildSheets(sources: (Source | null)[], songs: PlaySong[], keyPick: Record<string, number>): Sheet[] {
+  const list: Sheet[] = [];
+  sources.forEach((source, song) => {
+    if (!source) return;
+    const total = source.kind === 'pdf' ? source.doc.numPages : 1;
+    const keys = splitSheetKeys(songs[song].keys);
+    const keyIndex = Math.min(keyPick[songs[song].title] ?? 0, Math.max(keys.length - 1, 0));
+    const pages = pagesForKey(total, keys.length, keyIndex) ?? Array.from({ length: total }, (_, i) => i);
+    const keyLabel = pages.length < total ? keys[keyIndex] : undefined;
+    pages.forEach((p, i) => list.push({ song, page: i, count: pages.length, pdfPage: p + 1, keyLabel, source }));
+  });
+  return list;
+}
+
+function readKeyPick(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(KEY_PICK_STORAGE) || '{}') as Record<string, number>;
+  } catch {
+    return {};
+  }
 }
 
 // 오래된 아이패드에서도 열리도록 pdf.js legacy 판을 쓴다 (SheetPages와 같은 방식)
@@ -62,7 +90,9 @@ function readSongs(): PlaySong[] {
 
 export default function PlayMode() {
   const [songs] = useState<PlaySong[]>(readSongs);
-  const [sheets, setSheets] = useState<Sheet[]>([]);
+  const [sources, setSources] = useState<(Source | null)[] | null>(null);
+  const [keyPick, setKeyPick] = useState<Record<string, number>>(readKeyPick);
+  const sheets = useMemo(() => (sources ? buildSheets(sources, songs, keyPick) : []), [sources, songs, keyPick]);
   const [loaded, setLoaded] = useState(0);
   const [current, setCurrent] = useState(0);
   const [showMenu, setShowMenu] = useState(false);
@@ -102,13 +132,7 @@ export default function PlayMode() {
         })
       );
       if (cancelled) return;
-      const list: Sheet[] = [];
-      sources.forEach((source, song) => {
-        if (!source) return;
-        const count = source.kind === 'pdf' ? source.doc.numPages : 1;
-        for (let page = 0; page < count; page++) list.push({ song, page, count, source });
-      });
-      setSheets(list);
+      setSources(sources);
     })();
     return () => {
       cancelled = true;
@@ -155,7 +179,8 @@ export default function PlayMode() {
     (index: number) => {
       if (index < 0 || index >= sheets.length) return;
       if (sheets[index].song !== sheets[current]?.song) {
-        setSongToast(songs[sheets[index].song]?.title ?? null);
+        const s = sheets[index];
+        setSongToast(`${songs[s.song]?.title ?? ''}${s.keyLabel ? ` · ${s.keyLabel}` : ''}`);
       }
       setCurrent(index);
       setShowHelp(false);
@@ -164,6 +189,16 @@ export default function PlayMode() {
   );
   const next = useCallback(() => goTo(current + 1), [current, goTo]);
   const prev = useCallback(() => goTo(current - 1), [current, goTo]);
+
+  // 키를 바꾸면 그 곡 첫 장으로 간다
+  const chooseKey = (song: number, keyIndex: number) => {
+    if (!sources) return;
+    const pick = { ...keyPick, [songs[song].title]: keyIndex };
+    localStorage.setItem(KEY_PICK_STORAGE, JSON.stringify(pick));
+    const nextSheets = buildSheets(sources, songs, pick);
+    setKeyPick(pick);
+    setCurrent(Math.max(0, nextSheets.findIndex((s) => s.song === song)));
+  };
 
   const goToSong = (song: number) => {
     const idx = sheets.findIndex((s) => s.song === song);
@@ -237,6 +272,7 @@ export default function PlayMode() {
   const sheetSongs = useMemo(() => new Set(sheets.map((s) => s.song)), [sheets]);
   const sheet = sheets[current];
   const song = sheet ? songs[sheet.song] : undefined;
+  const songKeys = song ? splitSheetKeys(song.keys) : [];
 
   // --- 빈 상태·불러오는 중 ---
   const fileCount = songs.filter((s) => s.fileUrl).length;
@@ -249,7 +285,7 @@ export default function PlayMode() {
       </Center>
     );
   }
-  if (sheets.length === 0) {
+  if (!sources) {
     return (
       <Center>
         <span className="w-8 h-8 rounded-full border-2 border-[#E8481C] border-t-transparent animate-spin" />
@@ -293,13 +329,14 @@ export default function PlayMode() {
 
         {/* 쪽 표시 (늘 작게) */}
         <div className="pointer-events-none absolute bottom-2 right-3 text-[12px] font-bold text-t-muted bg-[#F5F2EC]/90 px-2 py-0.5 rounded-md">
-          {sheet.song + 1}곡 · {sheet.page + 1}/{sheet.count}
+          {sheet.song + 1}곡{sheet.keyLabel ? ` · ${sheet.keyLabel}` : ''} · {sheet.page + 1}/{sheet.count}
         </div>
       </div>
 
       {/* 메뉴 (가운데를 누르면 나온다) */}
       {showMenu && (
-        <div className="absolute top-0 left-0 right-0 z-10 bg-[#FFFDF9] border-b border-[#E0DBD0] px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] flex items-center gap-2">
+        <div className="absolute top-0 left-0 right-0 z-10 bg-[#FFFDF9] border-b border-[#E0DBD0] px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+          <div className="flex items-center gap-2">
           <IconButton label="닫기" onClick={close}><X size={20} /></IconButton>
           <div className="min-w-0 flex-1 px-1">
             <p className="text-sm font-bold text-[#121110] truncate">{song?.title}</p>
@@ -313,12 +350,33 @@ export default function PlayMode() {
               {isFull ? <Minimize size={20} /> : <Maximize size={20} />}
             </IconButton>
           )}
+          </div>
+          {/* 여러 키가 든 악보면 키 고르기 */}
+          {sheet.keyLabel && songKeys.length > 1 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pt-2 pl-1">
+              <span className="text-[12px] text-t-muted shrink-0 mr-1">키</span>
+              {songKeys.map((k, i) => (
+                <button
+                  key={k + i}
+                  type="button"
+                  onClick={() => chooseKey(sheet.song, i)}
+                  className={`shrink-0 min-w-11 h-9 px-3 rounded-lg text-sm font-bold border ${
+                    k === sheet.keyLabel
+                      ? 'bg-[#B3350F] border-[#B3350F] text-white'
+                      : 'bg-[#FFFDF9] border-[#E0DBD0] text-[#121110] hover:bg-[#F5F2EC]'
+                  }`}
+                >
+                  {k}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
       {/* 곡 목록 */}
       {showMenu && showList && (
-        <div className="absolute top-[60px] right-3 z-10 w-[min(320px,calc(100vw-24px))] max-h-[70vh] overflow-y-auto rounded-xl bg-[#FFFDF9] border border-[#E0DBD0] shadow-lg py-1">
+        <div className="absolute top-[112px] right-3 z-10 w-[min(320px,calc(100vw-24px))] max-h-[70vh] overflow-y-auto rounded-xl bg-[#FFFDF9] border border-[#E0DBD0] shadow-lg py-1">
           {songs.map((s, i) => {
             const has = sheetSongs.has(i);
             const isNow = i === sheet.song;
@@ -372,7 +430,7 @@ function SheetView({ sheet, w, h, visible }: { sheet: Sheet; w: number; h: numbe
       </div>
     );
   }
-  return <PdfPage doc={source.doc} pageNo={sheet.page + 1} w={w} h={h} style={style} />;
+  return <PdfPage doc={source.doc} pageNo={sheet.pdfPage} w={w} h={h} style={style} />;
 }
 
 function PdfPage({ doc, pageNo, w, h, style }: { doc: PDFDocumentProxy; pageNo: number; w: number; h: number; style: React.CSSProperties }) {
