@@ -6,7 +6,7 @@ import {
   Music, Sparkles, Smartphone, ChevronRight, LayoutDashboard,
   MoreVertical, FileVideo, Download, Pause, Clock, Cloud, HardDrive,
   Mail, Loader2, Trash2, FolderOpen, MapPin, Bell, Send,
-  Image, Megaphone, Eye, ClipboardPaste, Edit3, Archive, Check
+  Image, Megaphone, Eye, ClipboardPaste, Edit3, Archive, Check, BookOpen
 } from 'lucide-react';
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
@@ -24,6 +24,7 @@ import EmailShareModal from '@/components/setlist/EmailShareModal';
 import ArchivePanel, { saveToArchive } from '@/components/setlist/ArchivePanel';
 import { generateCueSheetPdf } from '@/components/setlist/cueSheetPdf';
 import LyricsPresentationModal, { type LyricsSlide } from '@/components/setlist/LyricsPresentationModal';
+import { openPlayMode } from '@/lib/setlist/play';
 
 // --- Types ---
 type ItemType = 'sheet' | 'mr' | 'bgm' | 'transcript' | 'guide';
@@ -105,6 +106,12 @@ export default function SetListPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { user, userData, loading, signInWithGoogle } = useAuth();
   const [openPicker] = useDrivePicker();
+
+  // 연주 모드: 셋리스트 악보를 한 장씩 넘겨 보는 새 탭
+  const startPlayMode = () => {
+    if (items.length === 0) { alert('셋리스트에 곡을 추가해주세요.'); return; }
+    if (!openPlayMode(items)) alert('악보가 있는 곡이 없습니다.\n곡에 악보(PDF나 이미지)를 넣어 주세요.');
+  };
 
   // --- Filtered library ---
   const filteredLibrary = useMemo(() => {
@@ -1083,6 +1090,10 @@ export default function SetListPage() {
                 <div className="h-full bg-[#E8481C] transition-all" style={{ width: `${playingItem ? audioProgress : 0}%` }} />
               </div>
             </div>
+            <button onClick={startPlayMode}
+              className="hidden md:flex items-center gap-2 px-5 py-2 bg-[#B3350F] hover:bg-[#9A2D0C] text-white rounded-xl text-xs font-bold whitespace-nowrap">
+              <BookOpen size={14} /> 연주 모드
+            </button>
             <button onClick={async () => {
               if (items.length === 0) { alert('항목을 추가해주세요.'); return; }
               // 아카이브에서 가사 조회하여 items에 합침
@@ -1150,6 +1161,13 @@ export default function SetListPage() {
                 {isPlaying ? <Pause size={16} /> : <Play fill="currentColor" size={16} className="ml-0.5" />}
               </div>
               <span className="text-[12px] text-t-muted font-medium">재생</span>
+            </button>
+            <button onClick={startPlayMode}
+              className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-2xl">
+              <div className="w-9 h-9 rounded-full flex items-center justify-center bg-[#B3350F] text-white">
+                <BookOpen size={16} />
+              </div>
+              <span className="text-[12px] text-t-muted font-medium">연주</span>
             </button>
             <button onClick={async () => {
               if (items.length === 0) { alert('항목을 추가해주세요.'); return; }
