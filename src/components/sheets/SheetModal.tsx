@@ -97,6 +97,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
       if (!res.ok) {
         if (res.status === 403) alert(user ? tx('alertNeedPremium') : tx('alertNeedLogin'));
         else if (res.status === 404) alert(tx('alertNoFile'));
+        else if (res.status === 422) alert(tx('alertKeySplit'));
         else alert(tx('alertDownloadFailed'));
         return;
       }
@@ -148,7 +149,7 @@ export default function SheetModal({ sheet, onClose }: SheetModalProps) {
   const downloadLabel = hasKeyChoice ? tx('downloadKey', { key: keys[keyIndex] }) : tx('downloadPdf');
 
   const downloadAction = (query: string, label: React.ReactNode, className: string) =>
-    sheet.isPremiumOnly ? (
+    sheet.isPremiumOnly || query.startsWith('key=') ? (
       <button type="button" onClick={() => downloadWithToken(query)} className={className}>{label}</button>
     ) : (
       <a href={fileUrl(query)} onClick={() => recordDownload(query)} className={className}>{label}</a>

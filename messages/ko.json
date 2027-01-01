@@ -315,6 +315,7 @@
     "alertNeedLogin": "로그인이 필요한 프리미엄 악보입니다.",
     "alertNeedPremium": "프리미엄 멤버십이 필요한 악보입니다.",
     "alertNoFile": "파일이 등록되어 있지 않습니다.",
+    "alertKeySplit": "이 키만 따로 나눠 받을 수 없는 악보입니다. '모든 키 한 번에 내려받기'로 받아 주세요.",
     "alertDownloadLinkFailed": "다운로드 링크를 가져오지 못했습니다.",
     "alertDownloadFailed": "다운로드 요청에 실패했습니다. 잠시 후 다시 시도해주세요.",
     "videoPreview": "영상 미리보기",

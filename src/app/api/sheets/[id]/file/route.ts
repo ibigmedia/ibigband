@@ -65,7 +65,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       const pages = Number.isInteger(index)
         ? pagesForKey(original.getPageCount(), keys.length, index)
         : null;
-      if (!pages) return fail('이 키의 악보를 찾을 수 없습니다.', 404);
+      // 키마다 쪽 수가 달라 똑같이 나눌 수 없으면 422(파일은 있음, 전체 받기는 됨)
+      if (!pages) return fail("이 키만 따로 나눠 받을 수 없는 악보입니다. '모든 키 한 번에 내려받기'로 받아 주세요.", 422);
 
       const single = await PDFDocument.create();
       (await single.copyPages(original, pages)).forEach((page) => single.addPage(page));
