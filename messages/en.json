@@ -315,6 +315,7 @@
     "alertNeedLogin": "This is a Premium sheet that requires sign-in.",
     "alertNeedPremium": "This sheet requires a Premium membership.",
     "alertNoFile": "No file is registered.",
+    "alertKeySplit": "This key can't be downloaded separately for this sheet. Please use 'Download all keys'.",
     "alertDownloadLinkFailed": "Failed to retrieve the download link.",
     "alertDownloadFailed": "Download request failed. Please try again shortly.",
     "videoPreview": "Video preview",
